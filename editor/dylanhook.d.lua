@@ -1538,25 +1538,20 @@ function game.bomb_snapshot() end
 function game.capture() end
 
 ---game.catalog(kind: string, cursor: integer = 0, item_definition: integer = 0) -> table | nil
----Reference: api/game.md:259
+---Reference: api/game.md:262
 ---@param kind string
 ---@param cursor? integer
 ---@param item_definition? integer
 ---@return table|nil
 function game.catalog(kind, cursor, item_definition) end
 
----game.double_tap() -> table | nil
----Reference: api/game.md:174
----@return table|nil
-function game.double_tap() end
-
 ---game.grenade_path() -> table | nil
----Reference: api/game.md:198
+---Reference: api/game.md:201
 ---@return table|nil
 function game.grenade_path() end
 
 ---game.grenade_warnings() -> table | nil
----Reference: api/game.md:217
+---Reference: api/game.md:220
 ---@return table|nil
 function game.grenade_warnings() end
 
@@ -1571,6 +1566,11 @@ function game.installed_models() end
 ---Reference: api/game.md:9
 ---@return string|nil
 function game.map_name() end
+
+---game.rapid_fire() -> table | nil
+---Reference: api/game.md:174
+---@return table|nil
+function game.rapid_fire() end
 
 ---globals.curtime() -> number | nil
 ---Reference: api/globals.md:43

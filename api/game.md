@@ -168,24 +168,27 @@ The table contains `available`; an available sample also contains
 Returns `nil` when the source is unavailable. A disabled or reset feature
 returns `available = false`.
 
-## game.double_tap
+## game.rapid_fire
 
 ```text
-game.double_tap() -> table | nil
+game.rapid_fire() -> table | nil
 ```
 
-Reads the native double tap's charge, the value its keybind indicator draws.
-`ready` is `true` when a press now takes a double tap's first shot. `charge`,
-from `0` to `1`, says how soon its second shot follows: at once at `1`, and
-sooner than an ordinary follow-up below that, so `ready` can be `true` before a
-full `charge`. With the double tap keybind up the charge still fills and `ready`
-stays `false`. Returns `nil` when there is nothing to report: no firearm held,
-double tap off, the revolver, or its state unreadable. Available while the
+Reads the native rapid fire indicator. `rounds` is its current planned bullet
+count, accounting for ammunition, history and event capacity; zero means no
+round is available. When waiting cannot bring a burst, a firearm falls back to
+a double tap: one round now and a second on the next command, reported as
+`rounds = 2`. `ready` means an armed press takes more than one round, either
+the burst or that double tap. `charge`, from `0` to `1`, refills toward each
+additional round and stays full at its current timing, ammunition or command
+capacity. With the keybind up the charge still fills and `ready` stays `false`.
+Returns `nil` when there is nothing to report: no supported weapon held,
+rapid fire off, the revolver, or its state unreadable. Available while the
 script loads and in every callback.
 
 ```lua
 on.paint(function()
-    local tap = game.double_tap()
+    local tap = game.rapid_fire()
     if tap then
         render.rect(24, 300, 60 * tap.charge, 4, tap.ready and color(120, 220, 120) or color(220, 180, 80))
     end
