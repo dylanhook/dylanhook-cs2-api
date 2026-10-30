@@ -148,8 +148,8 @@ local opacity = menu.lua.a:slider(
     'panel opacity', 0, 255, 220, 1, 'panel_opacity')
 ```
 
-Keep the ID when changing only the label or menu destination. Use a new ID when
-the setting changes meaning, type, range, step or option list.
+Keep the ID when changing only the label, menu destination or default. Use a new
+ID when the setting changes meaning, type, range, step or option list.
 
 Profiles also remember which scripts were loaded and the script version they
 were saved with. After updating a script, load the new version and save the

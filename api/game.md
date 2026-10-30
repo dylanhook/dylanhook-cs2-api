@@ -31,7 +31,7 @@ end)
 ## game.installed_models
 
 ```text
-game.installed_models() -> string[], integer | nil
+game.installed_models() -> string[], integer, integer | nil
 ```
 
 Lists every model installed loose in the game folder, as names
@@ -41,27 +41,27 @@ Lists every model installed loose in the game folder, as names
 packages and are not listed. The names are sorted.
 
 The second value counts model files whose path is not printable ASCII. Those
-cannot be requested, so they are not listed.
+cannot be requested, so they are not listed. The third counts folders that could
+not be read; models inside them are missing from the list. Linked folders
+(junctions and symbolic links) are not followed.
 
-The call walks the game folder on disk. Call it when the script loads or when
-its user asks for a refresh, not every frame. It is available during source
-load and render-side callbacks. Other contexts raise an error. Each call charges
-64 native-work units.
+There is no limit on how many models or files are installed. The call reads
+every name in the game folder on disk, so a large collection takes noticeably
+longer. Call it when the script loads or when its user asks for a refresh, not
+every frame. It is available during source load and render-side callbacks.
+Other contexts raise an error. Each call charges 64 native-work units.
 
 Refusals return `nil` and set [`why.last()`](why.md#whylast):
 
 | Reason | Meaning |
 | --- | --- |
 | `not_ready` | The game folder was not found. |
-| `walk_failed` | A folder under it could not be read. |
-| `too_many_entries` | It holds more than 65,536 names. |
-| `too_deep` | A folder is nested more than 32 deep. |
-| `too_many_models` | More than 4,096 models are installed. |
+| `root_unreadable` | The game folder itself could not be read. |
 
 ```lua
-local models, skipped = game.installed_models()
+local models, unnamed, unreadable = game.installed_models()
 if models then
-    console.log(string.format("%d models installed, %d unnamed", #models, skipped))
+    console.log(string.format("%d models, %d unnamed, %d unreadable folders", #models, unnamed, unreadable))
 end
 ```
 

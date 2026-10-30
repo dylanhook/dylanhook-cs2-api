@@ -112,6 +112,7 @@ local _record_input_region_button = {}
 ---@field form_rim Dylanhook.color
 ---@field form_dark Dylanhook.color
 ---@field form_bg Dylanhook.color
+---@field form_grain Dylanhook.color
 ---@field rail_bg Dylanhook.color
 ---@field group_bg Dylanhook.color
 ---@field group_header_bg Dylanhook.color
@@ -309,6 +310,7 @@ function _dh_color:lerp(other, t) end
 ---@field hammer_pull boolean|nil
 ---@field kinematics table|nil
 ---@field number integer|nil
+---@field record_window table|nil
 ---@field subtick_count integer
 ---@field timing table
 ---@field view_angles Dylanhook.vec3|nil
@@ -349,7 +351,7 @@ function _dh_command:move_schedule() end
 function _dh_command:move_toward(world_yaw) end
 
 ---cmd:override_setting(setting: native_setting, value: boolean | number | string | color | boolean[]) -> true | nil
----Reference: api/cmd.md:639
+---Reference: api/cmd.md:662
 ---@param setting Dylanhook.native_setting
 ---@param value boolean|number|string|Dylanhook.color|(boolean)[]
 ---@return true|nil
@@ -392,7 +394,7 @@ function _dh_command:set_move_schedule(segments) end
 function _dh_command:set_shot_angles(angles) end
 
 ---cmd:set_target_policy(pawn: entity, options: table | nil) -> true | nil
----Reference: api/cmd.md:598
+---Reference: api/cmd.md:620
 ---@param pawn Dylanhook.entity
 ---@param options table|nil
 ---@return true|nil
@@ -525,12 +527,12 @@ function _dh_entity:set_schema(path, new_value) end
 local _dh_font = {}
 
 ---font:metrics() -> font_metrics | nil
----Reference: api/render.md:569
+---Reference: api/render.md:570
 ---@return Dylanhook.font_metrics|nil
 function _dh_font:metrics() end
 
 ---font:release()
----Reference: api/render.md:559
+---Reference: api/render.md:560
 function _dh_font:release() end
 
 ---@class Dylanhook.function_hook
@@ -582,16 +584,16 @@ function _dh_game_event:get_uint64(field) end
 local _dh_image_request = {}
 
 ---request:cancel()
----Reference: api/render.md:768
+---Reference: api/render.md:769
 function _dh_image_request:cancel() end
 
 ---request:status() -> string
----Reference: api/render.md:741
+---Reference: api/render.md:742
 ---@return string
 function _dh_image_request:status() end
 
 ---request:take() -> texture | false | nil
----Reference: api/render.md:752
+---Reference: api/render.md:753
 ---@return Dylanhook.texture|false|nil
 function _dh_image_request:take() end
 
@@ -599,14 +601,14 @@ function _dh_image_request:take() end
 local _dh_menu_container = {}
 
 ---container:button(label: string, callback: function()) -> control
----Reference: api/menu.md:382
+---Reference: api/menu.md:389
 ---@param label string
 ---@param callback fun()
 ---@return Dylanhook.menu_control
 function _dh_menu_container:button(label, callback) end
 
 ---container:checkbox(label: string, default: boolean = false, stable_id: string? = nil) -> control
----Reference: api/menu.md:292
+---Reference: api/menu.md:299
 ---@param label string
 ---@param default? boolean
 ---@param stable_id? string|nil
@@ -614,7 +616,7 @@ function _dh_menu_container:button(label, callback) end
 function _dh_menu_container:checkbox(label, default, stable_id) end
 
 ---container:color(label: string, default: color, stable_id: string? = nil) -> control
----Reference: api/menu.md:352
+---Reference: api/menu.md:359
 ---@param label string
 ---@param default Dylanhook.color
 ---@param stable_id? string|nil
@@ -622,7 +624,7 @@ function _dh_menu_container:checkbox(label, default, stable_id) end
 function _dh_menu_container:color(label, default, stable_id) end
 
 ---container:combobox(label: string, options: string[], default: integer = 1, stable_id: string? = nil) -> control
----Reference: api/menu.md:310
+---Reference: api/menu.md:317
 ---@param label string
 ---@param options (string)[]
 ---@param default? integer
@@ -631,13 +633,13 @@ function _dh_menu_container:color(label, default, stable_id) end
 function _dh_menu_container:combobox(label, options, default, stable_id) end
 
 ---container:label(text: string) -> control
----Reference: api/menu.md:392
+---Reference: api/menu.md:399
 ---@param text string
 ---@return Dylanhook.menu_control
 function _dh_menu_container:label(text) end
 
 ---container:multiselect(label: string, options: string[], stable_id: string? = nil) -> control
----Reference: api/menu.md:332
+---Reference: api/menu.md:339
 ---@param label string
 ---@param options (string)[]
 ---@param stable_id? string|nil
@@ -645,7 +647,7 @@ function _dh_menu_container:label(text) end
 function _dh_menu_container:multiselect(label, options, stable_id) end
 
 ---container:slider(label: string, min: number, max: number, default: number, step: number = 1, stable_id: string? = nil) -> control
----Reference: api/menu.md:300
+---Reference: api/menu.md:307
 ---@param label string
 ---@param min number
 ---@param max number
@@ -656,7 +658,7 @@ function _dh_menu_container:multiselect(label, options, stable_id) end
 function _dh_menu_container:slider(label, min, max, default, step, stable_id) end
 
 ---container:text(label: string, default: string = '', max_length: integer = 256, stable_id: string? = nil) -> control
----Reference: api/menu.md:372
+---Reference: api/menu.md:379
 ---@param label string
 ---@param default? string
 ---@param max_length? integer
@@ -671,73 +673,73 @@ function _dh_menu_container:text(label, default, max_length, stable_id) end
 local _dh_menu_control = {}
 
 ---control:binds() -> setting_bind[]
----Reference: api/menu.md:528
+---Reference: api/menu.md:535
 ---@return (Dylanhook.setting_bind)[]
 function _dh_menu_control:binds() end
 
 ---control:clear_override() -> nil
----Reference: api/menu.md:518
+---Reference: api/menu.md:525
 ---@return nil
 function _dh_menu_control:clear_override() end
 
 ---control:get_base() -> boolean | number | boolean[] | color | string
----Reference: api/menu.md:442
+---Reference: api/menu.md:449
 ---@return boolean|number|(boolean)[]|Dylanhook.color|string
 function _dh_menu_control:get_base() end
 
 ---control:get_keybind_value() -> boolean | number | boolean[] | color | string
----Reference: api/menu.md:455
+---Reference: api/menu.md:462
 ---@return boolean|number|(boolean)[]|Dylanhook.color|string
 function _dh_menu_control:get_keybind_value() end
 
 ---control:info() -> control_info
----Reference: api/menu.md:467
+---Reference: api/menu.md:474
 ---@return Dylanhook.control_info
 function _dh_menu_control:info() end
 
 ---control:on_change(callback: function()) -> subscription
----Reference: api/menu.md:574
+---Reference: api/menu.md:581
 ---@param callback fun()
 ---@return Dylanhook.subscription
 function _dh_menu_control:on_change(callback) end
 
 ---control:on_submit(callback: function(text: string)) -> subscription
----Reference: api/menu.md:610
+---Reference: api/menu.md:617
 ---@param callback fun(text: string)
 ---@return Dylanhook.subscription
 function _dh_menu_control:on_submit(callback) end
 
 ---control:override(value: boolean | number | boolean[] | color | string) -> nil
----Reference: api/menu.md:501
+---Reference: api/menu.md:508
 ---@param value boolean|number|(boolean)[]|Dylanhook.color|string
 ---@return nil
 function _dh_menu_control:override(value) end
 
 ---control:set_binds(bindings: setting_bind[]) -> nil
----Reference: api/menu.md:540
+---Reference: api/menu.md:547
 ---@param bindings (Dylanhook.setting_bind)[]
 ---@return nil
 function _dh_menu_control:set_binds(bindings) end
 
 ---control:set_format(format: string)
----Reference: api/menu.md:652
+---Reference: api/menu.md:659
 ---@param format string
 function _dh_menu_control:set_format(format) end
 
 ---control:set_options(options: string[], selection: integer | boolean[] | nil = nil, default: integer | boolean[] | nil = nil)
----Reference: api/menu.md:677
+---Reference: api/menu.md:684
 ---@param options (string)[]
 ---@param selection? integer|(boolean)[]|nil
 ---@param default? integer|(boolean)[]|nil
 function _dh_menu_control:set_options(options, selection, default) end
 
 ---control:set_placeholder(text: string)
----Reference: api/menu.md:639
+---Reference: api/menu.md:646
 ---@param text string
 function _dh_menu_control:set_placeholder(text) end
 
 ---checkbox:with_color(default: color, stable_id: string? = nil) -> control
----Reference: api/menu.md:360
+---Reference: api/menu.md:367
 ---@param default Dylanhook.color
 ---@param stable_id? string|nil
 ---@return Dylanhook.menu_control
@@ -902,7 +904,7 @@ function _dh_subscription:remove() end
 local _dh_text_layout = {}
 
 ---layout:draw(x: number, y: number, tint: color) -> true | nil
----Reference: api/render.md:503
+---Reference: api/render.md:504
 ---@param x number
 ---@param y number
 ---@param tint Dylanhook.color
@@ -910,16 +912,16 @@ local _dh_text_layout = {}
 function _dh_text_layout:draw(x, y, tint) end
 
 ---layout:metrics() -> text_metrics | nil
----Reference: api/render.md:518
+---Reference: api/render.md:519
 ---@return Dylanhook.text_metrics|nil
 function _dh_text_layout:metrics() end
 
 ---layout:release()
----Reference: api/render.md:541
+---Reference: api/render.md:542
 function _dh_text_layout:release() end
 
 ---layout:size() -> (width: number, height: number) | nil
----Reference: api/render.md:489
+---Reference: api/render.md:490
 ---@return number|nil
 ---@return number|nil
 function _dh_text_layout:size() end
@@ -928,17 +930,17 @@ function _dh_text_layout:size() end
 local _dh_texture = {}
 
 ---texture:release()
----Reference: api/render.md:823
+---Reference: api/render.md:824
 function _dh_texture:release() end
 
 ---texture:size() -> (width: integer, height: integer) | nil
----Reference: api/render.md:778
+---Reference: api/render.md:779
 ---@return integer|nil
 ---@return integer|nil
 function _dh_texture:size() end
 
 ---texture:write(x: integer, y: integer, width: integer, height: integer, bytes: string) -> true | nil
----Reference: api/render.md:786
+---Reference: api/render.md:787
 ---@param x integer
 ---@param y integer
 ---@param width integer
@@ -1476,7 +1478,7 @@ function esp.add_text(id, options) end
 function esp.chams(id, options) end
 
 ---esp.glow(id: string, options: table) -> subscription
----Reference: api/esp.md:224
+---Reference: api/esp.md:225
 ---@param id string
 ---@param options table
 ---@return Dylanhook.subscription
@@ -1558,9 +1560,10 @@ function game.grenade_path() end
 ---@return table|nil
 function game.grenade_warnings() end
 
----game.installed_models() -> string[], integer | nil
+---game.installed_models() -> string[], integer, integer | nil
 ---Reference: api/game.md:34
 ---@return (string)[]
+---@return integer
 ---@return integer|nil
 function game.installed_models() end
 
@@ -2147,6 +2150,12 @@ function player.pose(pawn) end
 ---@return Dylanhook.player_preferences|nil
 function player.preferences(controller) end
 
+---player.records(pawn: entity) -> table | false | nil
+---Reference: api/pose.md:74
+---@param pawn Dylanhook.entity
+---@return table|false|nil
+function player.records(pawn) end
+
 ---player.relation(pawn: entity) -> string | nil
 ---Reference: api/entity.md:678
 ---@param pawn Dylanhook.entity
@@ -2211,7 +2220,7 @@ function print(...) end
 function render.arc(radius, start_degrees, sweep_degrees, options) end
 
 ---render.camera() -> table | nil
----Reference: api/render.md:968
+---Reference: api/render.md:969
 ---@return table|nil
 function render.camera() end
 
@@ -2244,18 +2253,18 @@ function render.circle_outline(x, y, radius, tint, thickness, segments) end
 function render.clip(x, y, width, height, callback) end
 
 ---render.device_size() -> width: integer, height: integer
----Reference: api/render.md:942
+---Reference: api/render.md:943
 ---@return integer
 ---@return integer
 function render.device_size() end
 
 ---render.dpi_scale() -> number
----Reference: api/render.md:950
+---Reference: api/render.md:951
 ---@return number
 function render.dpi_scale() end
 
 ---render.draw_game_icon(name: string, x: number, y: number, height: number, tint: color, source: string = "equipment_svg") -> number | false | nil
----Reference: api/render.md:647
+---Reference: api/render.md:648
 ---@param name string
 ---@param x number
 ---@param y number
@@ -2272,14 +2281,14 @@ function render.draw_game_icon(name, x, y, height, tint, source) end
 function render.font(name) end
 
 ---render.game_icon(name: string, source: string = "equipment_svg") -> image_request | nil
----Reference: api/render.md:621
+---Reference: api/render.md:622
 ---@param name string
 ---@param source? string
 ---@return Dylanhook.image_request|nil
 function render.game_icon(name, source) end
 
 ---render.game_resource(name: string) -> image_request | nil
----Reference: api/render.md:681
+---Reference: api/render.md:682
 ---@param name string
 ---@return Dylanhook.image_request|nil
 function render.game_resource(name) end
@@ -2307,7 +2316,7 @@ function render.gradient(x, y, width, height, top, bottom) end
 function render.gradient_corners(x, y, width, height, top_left, top_right, bottom_left, bottom_right) end
 
 ---render.image(texture: texture, x: number, y: number, width: number, height: number, tint: color? = nil) -> true | nil
----Reference: api/render.md:905
+---Reference: api/render.md:906
 ---@param texture Dylanhook.texture
 ---@param x number
 ---@param y number
@@ -2318,7 +2327,7 @@ function render.gradient_corners(x, y, width, height, top_left, top_right, botto
 function render.image(texture, x, y, width, height, tint) end
 
 ---render.image(texture: texture, x: number, y: number, width: number, height: number, tint: color?, source_x: number, source_y: number, source_width: number, source_height: number) -> true | nil
----Reference: api/render.md:906
+---Reference: api/render.md:907
 ---@param texture Dylanhook.texture
 ---@param x number
 ---@param y number
@@ -2338,7 +2347,7 @@ function render.image(texture, x, y, width, height, tint, source_x, source_y, so
 function render.layer(callback) end
 
 ---render.layout_text(text: string, font: font, width: number, options: text_layout_options? = nil) -> text_layout
----Reference: api/render.md:447
+---Reference: api/render.md:448
 ---@param text string
 ---@param font Dylanhook.font
 ---@param width number
@@ -2357,7 +2366,7 @@ function render.layout_text(text, font, width, options) end
 function render.line(x1, y1, x2, y2, tint, thickness) end
 
 ---render.load_font(family: string, size: number, weight: string | integer = "normal", options: font_options? = nil) -> font | nil
----Reference: api/render.md:371
+---Reference: api/render.md:372
 ---@param family string
 ---@param size number
 ---@param weight? string|integer
@@ -2366,7 +2375,7 @@ function render.line(x1, y1, x2, y2, tint, thickness) end
 function render.load_font(family, size, weight, options) end
 
 ---render.load_font_file(name: string, size: number, weight: string | integer = "normal", options: font_options? = nil) -> font | nil
----Reference: api/render.md:427
+---Reference: api/render.md:428
 ---@param name string
 ---@param size number
 ---@param weight? string|integer
@@ -2375,14 +2384,14 @@ function render.load_font(family, size, weight, options) end
 function render.load_font_file(name, size, weight, options) end
 
 ---render.load_image(bytes: string, format: string) -> texture | nil
----Reference: api/render.md:587
+---Reference: api/render.md:588
 ---@param bytes string
 ---@param format string
 ---@return Dylanhook.texture|nil
 function render.load_image(bytes, format) end
 
 ---render.load_rgba(bytes: string, width: integer, height: integer) -> texture | nil
----Reference: api/render.md:833
+---Reference: api/render.md:834
 ---@param bytes string
 ---@param width integer
 ---@param height integer
@@ -2390,7 +2399,7 @@ function render.load_image(bytes, format) end
 function render.load_rgba(bytes, width, height) end
 
 ---render.measure_game_icon(name: string, height: number, source: string = "equipment_svg") -> number | false | nil
----Reference: api/render.md:670
+---Reference: api/render.md:671
 ---@param name string
 ---@param height number
 ---@param source? string
@@ -2433,7 +2442,7 @@ function render.polygon(points, options) end
 function render.polyline(points, options) end
 
 ---render.prepare_image(bytes: string, format: string) -> image_request | nil
----Reference: api/render.md:701
+---Reference: api/render.md:702
 ---@param bytes string
 ---@param format string
 ---@return Dylanhook.image_request|nil
@@ -2491,7 +2500,7 @@ function render.rounded_rect(x, y, width, height, radius, tint, corner_segments)
 function render.rounded_rect_outline(x, y, width, height, radius, tint, thickness, corner_segments) end
 
 ---render.screen_size() -> width: integer, height: integer
----Reference: api/render.md:934
+---Reference: api/render.md:935
 ---@return integer
 ---@return integer
 function render.screen_size() end
@@ -2506,7 +2515,7 @@ function render.screen_size() end
 function render.text(x, y, text, tint, font) end
 
 ---render.transform(options: transform_options, callback: function())
----Reference: api/render.md:865
+---Reference: api/render.md:866
 ---@param options Dylanhook.transform_options
 ---@param callback fun()
 function render.transform(options, callback) end
@@ -2525,7 +2534,7 @@ function render.transform(options, callback) end
 function render.triangle(x1, y1, x2, y2, x3, y3, tint, tint2, tint3) end
 
 ---render.world_to_screen(position: vec3) -> vec2 | nil
----Reference: api/render.md:958
+---Reference: api/render.md:959
 ---@param position Dylanhook.vec3
 ---@return Dylanhook.vec2|nil
 function render.world_to_screen(position) end
@@ -2770,7 +2779,11 @@ menu.visuals = {}
 ---@type Dylanhook.menu_container
 menu.visuals.view = {}
 ---@type Dylanhook.menu_container
+menu.visuals.view_other = {}
+---@type Dylanhook.menu_container
 menu.visuals.world = {}
+---@type Dylanhook.menu_container
+menu.visuals.world_effects = {}
 menu.legit.aimbot = {}
 ---@type Dylanhook.menu_container
 menu.legit.aimbot.all = {}
@@ -2781,6 +2794,8 @@ menu.rage.aimbot = {}
 ---@type Dylanhook.menu_container
 menu.rage.aimbot.all = {}
 menu.skins.options = {}
+---@type Dylanhook.menu_container
+menu.skins.options.agent = {}
 ---@type Dylanhook.menu_container
 menu.skins.options.all = {}
 ---@type Dylanhook.menu_container
@@ -2798,6 +2813,13 @@ menu.visuals.player_esp.enemy = {}
 menu.visuals.player_esp["local"] = {}
 ---@type Dylanhook.menu_container
 menu.visuals.player_esp.team = {}
+menu.visuals.player_models = {}
+---@type Dylanhook.menu_container
+menu.visuals.player_models.enemy = {}
+---@type Dylanhook.menu_container
+menu.visuals.player_models["local"] = {}
+---@type Dylanhook.menu_container
+menu.visuals.player_models.team = {}
 menu.legit.aimbot.weapons = {}
 ---@type Dylanhook.menu_container
 menu.legit.aimbot.weapons.general = {}

@@ -361,6 +361,7 @@ Returns `nil` for an unknown font and records [why.last()](why.md#whylast). Look
 | `dropped` | Tahoma | 11 points | Outlined |
 | `brand` | Segoe UI | 20 points | Bold |
 | `console` | Lucida Console | 10 authored pixels | Aliased, drop shadow |
+| `state_indicator` | Segoe UI | 22 points | Bold, drop shadow |
 
 Point sizes convert at `96 / 72` authored pixels per point. Dylanhook updates
 these fonts for the current scale. Keep the handle for the script's lifetime.

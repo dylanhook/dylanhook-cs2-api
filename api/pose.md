@@ -68,6 +68,50 @@ Returns one available hitbox row in the shape described above. Missing hitbox da
 or invalid/unavailable transforms return `nil` rather than a partly populated
 shape. Invalid index/name arguments raise an argument error.
 
+## player.records
+
+```text
+player.records(pawn: entity) -> table | false | nil
+```
+
+Returns the lag-compensation records held for one player: the poses the server
+can rewind a shot to. The result is a 1-based Lua array, newest first. Each
+record has these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `tick` | The server tick the pose was recorded on. A shot that names this tick is traced against this pose. |
+| `origin` | The player's networked origin at that tick. |
+| `on_ground` | Whether the player was on the ground. Absent when the flags were unreadable at that tick. |
+| `breaks_history` | The server discarded this player's older records when it took this one, after a teleport or a hitbox-list change. |
+| `fired` | This is the first pose animated after the player fired. |
+| `hitbox_definition` | The same decimal change token `player.pose` reports. Compare two records' hitboxes by index only while it matches. |
+| `hitboxes` | A 1-based array of hitbox rows in the `player.pose` shape: `id`, `bone`, `hitgroup`, `available` (always `true`), `a`, `b`, `center` and `radius`. |
+
+Records carry no velocity. The server does not send another player's velocity,
+so measure motion as the difference of two records' `origin` over their ticks.
+
+Records are kept for the players the server rewinds for your shots: every
+opponent, and teammates while friendly fire is on. The local player, other
+teammates, and dormant or dead players return an empty array. A player keeps
+at most 32 records. The server keeps `sv_maxunlag` seconds of its own, so the
+oldest records here can be older than any the server still accepts.
+
+The first call starts record collection, and collection keeps running until the
+script unloads. Until it starts, the call returns `false` and leaves
+`why.last()` alone. When records cannot be read at all it returns `nil` with the
+reason in `why.last()`.
+
+Records are read from the native record store's copy, not from game memory, so the call
+works in paint and in every callback. The array is copied: changing it changes
+no other result.
+
+A shot on the current command can name a record whose `tick` lies between
+[`cmd.record_window`](cmd.md#cmdrecord_window)'s `floor` and `newest`. Records
+older than one with `breaks_history` cannot be named.
+
+Each call costs one native work unit, plus one per record returned.
+
 ## Callback and lifetime rules
 
 In [render-side callbacks](../events.md#callback-context), poses come from the

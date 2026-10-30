@@ -150,6 +150,7 @@ menu_theme.form_outer: color
 menu_theme.form_rim: color
 menu_theme.form_dark: color
 menu_theme.form_bg: color
+menu_theme.form_grain: color
 menu_theme.rail_bg: color
 menu_theme.group_bg: color
 menu_theme.group_header_bg: color
@@ -223,12 +224,17 @@ Call a constructor on a final destination listed below. Parent tables such as `m
 | `menu.rage.aimbot.weapons.<class>` | rage > aimbot, for one weapon class |
 | `menu.rage.anti_aim` | rage > anti aim |
 | `menu.rage.general` | rage > general |
-| `menu.visuals.player_esp.all` | visuals > player esp, on enemy, team and local |
-| `menu.visuals.player_esp.enemy` | visuals > player esp > enemy |
-| `menu.visuals.player_esp.team` | visuals > player esp > team |
-| `menu.visuals.player_esp["local"]` | visuals > player esp > local |
-| `menu.visuals.world` | visuals > world |
-| `menu.visuals.view` | visuals > view |
+| `menu.visuals.player_esp.all` | visuals > esp, on enemy, team and local |
+| `menu.visuals.player_esp.enemy` | visuals > enemy > esp |
+| `menu.visuals.player_esp.team` | visuals > team > esp |
+| `menu.visuals.player_esp["local"]` | visuals > local > esp |
+| `menu.visuals.player_models.enemy` | visuals > enemy > models |
+| `menu.visuals.player_models.team` | visuals > team > models |
+| `menu.visuals.player_models["local"]` | visuals > local > models |
+| `menu.visuals.world` | visuals > world > world esp |
+| `menu.visuals.world_effects` | visuals > world > world effects |
+| `menu.visuals.view` | visuals > view > view |
+| `menu.visuals.view_other` | visuals > view > other |
 | `menu.misc.movement` | misc > movement |
 | `menu.misc.other` | misc > other |
 | `menu.misc.settings` | misc > settings |
@@ -237,6 +243,7 @@ Call a constructor on a final destination listed below. Parent tables such as `m
 | `menu.skins.options.finish` | skins > finish options |
 | `menu.skins.options.sticker` | skins > sticker options |
 | `menu.skins.options.charm` | skins > charm options |
+| `menu.skins.options.agent` | skins > agent options, including patch and voice selection |
 | `menu.players.adjustments` | players > adjustments |
 | `menu.lua.a` | lua > `A`, in the left column |
 | `menu.lua.b` | lua > `B`, in the right column |
@@ -282,7 +289,7 @@ Value controls accept an optional `stable_id`. Omitting it, passing `nil`, or us
 
 The control type and ID identify a setting across the entire script. Two checkboxes with the same ID conflict even in different containers. Different control types may share an ID. Buttons and labels use their text as the ID, so two buttons with identical text also conflict.
 
-With an explicit ID, you can rename a control or move it to another destination without changing its saved identity. Keep its default and limits unchanged across reloads. Changing a default, slider range or step, option text or order, or maximum text length under the same identity fails the load. Use a new ID for a changed setting.
+With an explicit ID, you can rename a control or move it to another destination without changing its saved identity. You can also change its default: the new default applies to resets and to profiles that don't save the control, and the control keeps its current value. Keep its limits unchanged across reloads. Changing a slider range or step, option text or order, or maximum text length under the same identity fails the load. Use a new ID for a changed setting.
 
 Reusing an identity doesn't spend another saved-control slot. Unloading keeps its saved value and identity available for the next load, so it doesn't free that slot.
 
@@ -713,6 +720,8 @@ refresh. Several updates before that refresh keep the latest result. The input
 edit is canceled when the control refreshes.
 
 Live options and their defaults are retained across compatible script reloads.
+A reload that changes the constructor's default replaces the live default with
+it.
 The constructor declaration still identifies the original control. Saved values
 include the option vocabulary, so loading a profile with a different list fails
 instead of applying an index to a different label.

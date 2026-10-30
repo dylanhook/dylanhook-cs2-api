@@ -506,6 +506,28 @@ Fields: `origin`, `velocity`, local hull `mins` and `maxs`, `flags`, `move_type`
 `walking`. Optional fields are `ground_entity`, `ladder_normal` and
 `eye_position`. A missing ground entity can mean world geometry or airborne.
 
+## cmd.record_window
+
+```text
+cmd.record_window: table | nil
+```
+
+The range of [record](pose.md#playerrecords) ticks a shot on this command can
+name, as the native aimbots read it.
+
+| Field | Meaning |
+| --- | --- |
+| `newest` | The newest tick a shot fired during the command can name. |
+| `newest_at_command_end` | The newest tick a shot fired at the end of the command can name. It can be one tick fresher than `newest`. |
+| `floor` | The oldest record the server still holds and accepts when the command runs. |
+| `lerp_ticks` | The interpolation, in whole ticks, the server derives for this client. |
+
+It is `nil` in `on.setup_command`, because the window is computed after that
+callback. Read it in `on.command_finished`. It is also `nil` when a server clock
+or cvar is unreadable, or when no record can be named at the current ping or
+`sv_maxunlag`, with the reason in `why.last()`. Reading it starts record
+collection the same way `player.records` does.
+
 ## cmd.weapon_spread
 
 ```text
@@ -528,7 +550,7 @@ data is unavailable.
 | `inaccuracy` | The inaccuracy now: stance, recoil and landing recovery, plus movement, air and turning. |
 | `spread` | The weapon's base spread. |
 | `settled_inaccuracy` | The inaccuracy once recoil, landing and scoping recovery finish, holding this movement. |
-| `rest_inaccuracy` | The lowest this stance and firing mode allow: recovery finished, standing still, and at the top of the jump when airborne. |
+| `rest_inaccuracy` | The lowest a stop reaches in this stance and firing mode: recovery finished and no horizontal movement. Airborne it keeps the current vertical speed, which nothing but gravity changes. |
 
 `inaccuracy + spread` is the tangent of the cone's half-angle, so
 `(rest_inaccuracy + spread) / (inaccuracy + spread)` says how close this round
@@ -616,8 +638,9 @@ still apply.
 Groups are `head`, `neck`, `chest`, `stomach`, `pelvis`, `arms`, `legs` and
 `feet`. Damage values up to 100 require that much damage, capped at the target's
 expected health. Values 101 through 110 require a kill plus 1 through 10 damage.
-With the weapon's `force shoot` on, a round below the hit-chance threshold still
-fires once waiting can't make it more accurate.
+With `force shoot` on, a round below the hit-chance threshold still fires once
+waiting can't make it more accurate, provided its hit chance meets force
+shoot's own minimum.
 
 Omitted fields use the native weapon/player preferences. A later call for the
 same pawn replaces the entire request. Pass `nil` to remove it. Requests expire

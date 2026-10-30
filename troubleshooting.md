@@ -70,9 +70,9 @@ the value you want.
 
 `duplicate_identity` means two controls use the same saved ID.
 
-`dynamic_type_conflict`, `dynamic_default_conflict` and
-`dynamic_domain_conflict` mean an existing ID was reused with a different
-declaration. Keep the original type and limits or use a new ID.
+`dynamic_type_conflict` and `dynamic_domain_conflict` mean an existing ID was
+reused with a different declaration. Keep the original type and limits or use a
+new ID. A changed default is not a conflict.
 `dynamic_identifier_conflict` means the ID's saved entry already belongs to a
 different control. Use a new ID.
 

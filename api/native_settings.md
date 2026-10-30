@@ -142,7 +142,7 @@ hidden while any loaded script hides it. Unloading the script shows it again.
 
 `info().hide_drawing` says whether a setting supports this. Currently those are
 the ESP elements in each of `visuals.esp.enemy`, `.team` and `.local` (box,
-name, health, weapon icon, ammo bar, distance, flags, skeleton and bones), plus
+name, avatar, health, weapon icon, equipment, ammo, next shot, distance, flags, skeleton and bones), plus
 `visuals.watermark.elements`, `visuals.keybind_indicator.enabled` and
 `visuals.spectator_list.enabled`. Other settings raise
 `setting_drawing_unsupported`. Repeating the call is safe. A script can hide

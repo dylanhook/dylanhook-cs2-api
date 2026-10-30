@@ -39,6 +39,7 @@ Reloads are not limited by a session-wide counter.
 | One schema result | Four array levels, 256 total array entries, 4,096 total string bytes |
 | Schema path | Eight fields, 1,024 bytes total, 95 bytes per field name |
 | Pose sample | 256 bones and 40 hitboxes per pawn |
+| Lag-compensation records | 32 per player, 32 hitboxes per record |
 | Native ESP contributions | 128 flag, text, bar and item registrations across the loaded script set |
 | Chams and glow overrides | 8 `esp.chams` and 8 `esp.glow` per script |
 | Console commands | 16 per script, 64 across all loaded scripts |

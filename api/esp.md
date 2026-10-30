@@ -1,7 +1,7 @@
 # Native ESP contributions
 
-Add flags, text, bars or custom measured items to the native player ESP layout. Native names, health,
-ammo, distance, weapon icons and flags keep their normal spacing around script
+Add flags, text, bars or custom measured items to the native player ESP layout. Native names, avatars, health,
+ammo, distance, weapon icons, equipment and flags keep their normal spacing around script
 items. [`esp.chams`](#espchams) and [`esp.glow`](#espglow) decide a player's model
 material and outline.
 
@@ -193,13 +193,14 @@ what an earlier script's `esp.chams` returned:
 | --- | --- |
 | `nil` | The normal model. Nothing is drawn over it. |
 | `"hidden"` | The model is not drawn at all. |
-| table | `visible` and `occluded` are each a color to draw that pass, or `false` to skip it. `style` is `"shaded"` or `"flat"`. |
+| table | `visible` and `occluded` are each a color to draw that pass, or `false` to skip it. `visible_style` and `occluded_style` are each that pass's material, `"shaded"` or `"flat"`. |
 
 Return `nil` to keep the current answer, `false` for the normal model,
 `"hidden"` to hide the model, or a table in the same shape. In a returned table
-an omitted pass is not drawn, an omitted `style` is `"shaded"`, and a table
+an omitted pass is not drawn, an omitted pass style is `"shaded"`, and a table
 drawing neither pass means the normal model. The visible pass draws where the
-model can be seen and the occluded pass through walls.
+model can be seen and the occluded pass through walls. A table carrying a
+single `style` for both passes is an error: name each pass's style.
 
 ```lua
 esp.chams('low_health', {
@@ -207,7 +208,7 @@ esp.chams('low_health', {
     fn = function(pawn, current)
         local health = player.health(pawn)
         if health and health <= 30 then
-            return { visible = color(255, 80, 80), occluded = color(160, 40, 40, 180), style = 'flat' }
+            return { visible = color(255, 80, 80), occluded = color(160, 40, 40, 180), occluded_style = 'flat' }
         end
     end
 })
