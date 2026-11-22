@@ -778,8 +778,8 @@ and `edge_stop`. Unavailable values are absent. `held_buttons` is an
 exact decimal uint64 string. `movement_assist` names the native movement assist
 whose timed jump or crouch this command carries: `jump_release`, `crouch`,
 `jump_bug`, `no_fall_damage`, `reduce_land_penalty`, `edge_bug`, `edge_jump` or
-`long_jump`; it is absent when none placed one. `edge_stop` is `true` when the
-native stop at edge set this command's movement. Timing and kinematics use the same records as
+`long_jump`; it is absent when none placed one. `edge_stop` is `true` when a
+native movement-assist stop, such as stop at edge, set this command's movement. Timing and kinematics use the same records as
 [`cmd.timing` and `cmd.kinematics`](api/cmd.md#cmdtiming).
 `dispatch_id` is an exact decimal identifier for this pass. `decision` is the
 same copied native selection as [`cmd.decision`](api/cmd.md#cmddecision).

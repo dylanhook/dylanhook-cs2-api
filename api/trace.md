@@ -5,7 +5,7 @@ is a successful result. An unavailable query returns `nil`.
 
 Line, visibility, smoke, hull and sphere queries run in `on.setup_command`,
 `on.command_finished`, `on.frame_stage`, `on.game_event` and `on.override_view`.
-Bullet, damage and surface queries run only in the two command callbacks.
+Bullet, damage, exposure and surface queries run only in the two command callbacks.
 `trace.grenade` runs only in `on.frame_stage` and `on.game_event`. Other
 contexts raise an error.
 
@@ -253,6 +253,67 @@ end)
 can return the local pawn's command-start sample, or `nil` when unavailable.
 That sample is not the separately timed origin of a particular attack.
 
+## trace.exposure
+
+```text
+trace.exposure(shooter: entity, origin: vec3) -> boolean | nil
+```
+
+Asks whether `shooter`'s round could reach your body if you stood at `origin`.
+Returns `true` when it could, and `false` when every point his weapon could aim
+at is closed to him. Runs in `on.setup_command` or `on.command_finished`. Other
+contexts raise an error.
+
+`origin` is where your feet would be, the same point as
+[`cmd.kinematics`](cmd.md#cmdkinematics)' `origin`. Your body is this frame's
+pose moved whole to that point. It is the question geometry stop asks before it
+lets you move somewhere. The round is simulated from his eye with his active
+weapon, walls and penetration included. It is aimed at the same points the
+ragebot aims at on each of your hitboxes, at full point scale.
+
+The first call starts capturing your body, so it returns `nil` until the next
+frame has captured one, with `why.last()` set to `no local body was captured`.
+Keep calling it and it answers from then on. `false` always means a priced answer, never "unknown":
+a dead shooter, a shooter without a firearm, a missing body and a refused
+simulation each return `nil` with the reason in
+[`why.last()`](why.md#whylast).
+
+A `shooter` that is not a player pawn returns `nil`. Passing your own pawn, or
+a non-finite `origin`, raises an error.
+
+| What it does not model | Effect |
+| --- | --- |
+| His eye | Where the last snapshot put it. If he is moving too, he can see a place this called closed. |
+| Your pose | This frame's, moved whole. A limb your animation swings out on the way is not in it. |
+
+One call costs 128 native-work units, so a callback can ask it at most twice.
+A command callback can run several times for one command; compare
+[`cmd.number`](cmd.md#cmdnumber) to ask once per command.
+
+```lua
+local origin_offset = vec3(0, 32, 0)
+local open = nil
+
+on.setup_command(function(cmd)
+    local me = entity.local_player()
+    local motion = cmd.kinematics
+    if me == nil or motion == nil then return end
+    local team = player.team(me)
+    for _, pawn in ipairs(entity.get_all_by_class('C_CSPlayerPawn') or {}) do
+        if pawn ~= me and player.is_alive(pawn) and player.team(pawn) ~= team then
+            open = trace.exposure(pawn, motion.origin + origin_offset)
+            return
+        end
+    end
+end)
+
+on.paint(function()
+    if open ~= nil then
+        render.text(24, 24, open and 'open to the right' or 'closed to the right', open and color.red or color.white)
+    end
+end)
+```
+
 ## trace.scale_damage
 
 ```text
@@ -436,6 +497,7 @@ Garbage collection and unloading release requests automatically.
 `trace.hull`, `trace.sphere` and `trace.scale_damage` cost two. `trace.smoke`,
 `trace.smoke_density`, `trace.bullet` and `trace.surface_probe` cost 32.
 `trace.grenade` costs 128, plus one per started 16 points and contacts.
+`trace.exposure` costs 128.
 
 These costs use the current callback's [native-work allowance](../limits.md#native-calls).
 Standard mode enforces the allowance. Unsafe mode only measures it.

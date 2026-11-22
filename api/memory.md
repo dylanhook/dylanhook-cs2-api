@@ -17,7 +17,8 @@ unsafe script APIs are disabled; enable 'allow unsafe scripts' in lua actions, t
 
 The setting is applied when the script loads. Changing it does not affect an
 already running script until reload or unload. A failed reload keeps the previous
-version running.
+version running. A [workshop script](../workshop.md) gets each of these only
+through its own permission.
 
 FFI can call native code and access native memory. Enable it only for scripts you
 trust. Invalid pointers, wrong declarations and out-of-bounds accesses can crash
@@ -367,6 +368,7 @@ redirected:
 
 | Reason | Meaning |
 | --- | --- |
+| `target_in_image` | `target` is inside dylanhook's own image. |
 | `target_not_module_code` | `target` is not inside a loaded module's code. |
 | `target_misaligned` | `target` is not the start of a function. |
 | `target_is_jump` | The function starts with a jump, such as a forwarding stub or another redirection. Hook the jump's destination. |

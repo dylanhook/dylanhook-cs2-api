@@ -1,7 +1,8 @@
 # Clipboard
 
-Read or replace Windows clipboard text. Requires **allow unsafe scripts** and
-an active render-side callback, such as a menu action or timer. Setup, command,
+Read or replace Windows clipboard text. Requires **allow unsafe scripts**, or
+the `clipboard` permission for a [workshop script](../workshop.md), and an
+active render-side callback, such as a menu action or timer. Setup, command,
 frame-stage and game-event callbacks cannot access the clipboard.
 
 Text is UTF-8 and limited to 1 MiB per operation. Clipboard access can briefly

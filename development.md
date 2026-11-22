@@ -12,8 +12,9 @@ to a loaded helper also reload the main script.
 ## Unsafe scripts
 
 Enable **allow unsafe scripts** and reload to use FFI, `loadstring`, HTTP and
-[clipboard access](api/clipboard.md).
-The setting is applied when the script loads.
+[clipboard access](api/clipboard.md) in a local script.
+The setting is applied when the script loads. A
+[workshop script](workshop.md) gets these per permission instead.
 
 Unsafe mode removes the script VM, Lua memory and native-work enforcement used by
 standard mode. API-specific limits still apply, including HTTP queue and body

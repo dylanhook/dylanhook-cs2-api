@@ -31,7 +31,9 @@ and can retain an earlier filename after a verified rename. `status` is
 script instance. It is `nil` for normal script loads and reloads. Match it with
 `config.last_result().id` to observe completion after config replacement.
 `config_result` is that operation's [result](config.md#config_operationresult),
-present once it has completed.
+present once it has completed. A workshop script that a config load or import
+starts later, when its download arrives, carries that operation's id, and its
+result from the start.
 
 ## script.list
 
@@ -63,7 +65,8 @@ current callback finishes before the request is processed on the next frame.
 An unsuccessful replacement leaves the current script running.
 
 Self-reload cannot grant unsafe permission. The replacement keeps the current
-permission only while **allow unsafe scripts** remains enabled. A standard
+permission only while **allow unsafe scripts** remains enabled. A workshop
+script keeps at most the permissions it already holds. A standard
 script stays standard until the user reloads it from the menu.
 
 ## script.unload
@@ -196,7 +199,9 @@ instruction limits. `script.budget()` reports:
 - `memory_limit == nil`
 - `instruction_limit == nil`
 
-FFI, `loadstring`, HTTP and [WebSocket](websocket.md) also require unsafe mode.
+FFI, `loadstring`, HTTP and [WebSocket](websocket.md) also require unsafe mode
+in a local script. A [workshop script](../workshop.md) gets them per permission,
+and runs in unsafe mode only when it holds a reviewed one.
 
 API-specific limits still apply. This includes request sizes, textures,
 registrations, files and schema capture limits. Unsafe mode cannot protect the

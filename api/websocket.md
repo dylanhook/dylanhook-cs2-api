@@ -1,7 +1,10 @@
 # WebSocket
 
 Keep a connection open for text or binary messages. Enable **allow unsafe
-scripts**, then reload before using this API. Permission is checked before
+scripts**, then reload before using this API. A
+[workshop script](../workshop.md) needs the `http` permission instead, which
+the site grants from its code, and connects only to the hosts of the web
+addresses written in it. Permission is checked before
 connection options are read. Poll the returned object for state and messages;
 this API does not register a message callback or reconnect automatically.
 

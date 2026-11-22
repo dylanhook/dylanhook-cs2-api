@@ -86,6 +86,11 @@ not match the saved entry even when the filename is unchanged.
 After updating a script, load the new version, check its settings and save the
 profile again.
 
+A saved script that fails to start when the profile loads is skipped, and the
+rest of the profile still applies. The console line `profile skipped` names the
+script and its error. A script that needs **allow unsafe scripts** is skipped
+this way while that setting is off.
+
 ## Unsafe APIs are disabled
 
 Enable **allow unsafe scripts** in the Lua manager, then reload the script.

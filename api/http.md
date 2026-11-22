@@ -4,7 +4,9 @@ Send asynchronous HTTP or HTTPS requests without blocking Lua on network I/O.
 HTTP requires **allow unsafe scripts** and a reload. The permission is checked
 before request arguments are prepared. Requests can carry the URL, credentials
 and body that the script supplies, so only grant the permission to source you
-trust.
+trust. A [workshop script](../workshop.md) needs the `http` permission instead,
+which the site grants from its code, and reaches only the hosts of the web
+addresses written in it.
 
 ## http.get
 

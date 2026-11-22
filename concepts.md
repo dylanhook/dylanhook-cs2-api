@@ -153,7 +153,9 @@ ID when the setting changes meaning, type, range, step or option list.
 
 Profiles also remember which scripts were loaded and the script version they
 were saved with. After updating a script, load the new version and save the
-profile again. Keep its matching `.assets` folder with it.
+profile again. Keep its matching `.assets` folder with it. A shared or workshop
+config carries its workshop scripts and their settings to everyone subscribed
+to them; scripts from a lua folder stay on the machine that saved it.
 
 Use [files](api/resources.md) for script data that should not live in a profile.
 

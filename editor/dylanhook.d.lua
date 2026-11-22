@@ -426,12 +426,12 @@ function _dh_command:view_schedule() end
 local _dh_config_operation = {}
 
 ---config_operation:release() -> boolean
----Reference: api/config.md:181
+---Reference: api/config.md:194
 ---@return boolean
 function _dh_config_operation:release() end
 
 ---config_operation:result() -> config_result | false
----Reference: api/config.md:158
+---Reference: api/config.md:171
 ---@return Dylanhook.config_result|false
 function _dh_config_operation:result() end
 
@@ -541,7 +541,7 @@ function _dh_font:release() end
 local _dh_function_hook = {}
 
 ---hook:remove() -> boolean
----Reference: api/memory.md:415
+---Reference: api/memory.md:417
 ---@return boolean
 function _dh_function_hook:remove() end
 
@@ -954,22 +954,22 @@ function _dh_texture:write(x, y, width, height, bytes) end
 local _dh_trace_request = {}
 
 ---trace_request:cancel() -> boolean
----Reference: api/trace.md:399
+---Reference: api/trace.md:460
 ---@return boolean
 function _dh_trace_request:cancel() end
 
 ---trace_request:release() -> boolean
----Reference: api/trace.md:400
+---Reference: api/trace.md:461
 ---@return boolean
 function _dh_trace_request:release() end
 
 ---trace_request:result() -> table | false | nil
----Reference: api/trace.md:398
+---Reference: api/trace.md:459
 ---@return table|false|nil
 function _dh_trace_request:result() end
 
 ---trace_request:status() -> string
----Reference: api/trace.md:397
+---Reference: api/trace.md:458
 ---@return string
 function _dh_trace_request:status() end
 
@@ -1119,27 +1119,27 @@ function _dh_vec3:unpack() end
 local _dh_websocket = {}
 
 ---socket:close(code: integer = 1000, reason: string = "") -> boolean | nil
----Reference: api/websocket.md:138
+---Reference: api/websocket.md:141
 ---@param code? integer
 ---@param reason? string
 ---@return boolean|nil
 function _dh_websocket:close(code, reason) end
 
 ---socket:receive() -> (data: string, kind: string) | false | nil
----Reference: api/websocket.md:113
+---Reference: api/websocket.md:116
 ---@return string|false|nil
 ---@return string|nil
 function _dh_websocket:receive() end
 
 ---socket:send(data: string, kind: string = "text") -> true | nil
----Reference: api/websocket.md:94
+---Reference: api/websocket.md:97
 ---@param data string
 ---@param kind? string
 ---@return true|nil
 function _dh_websocket:send(data, kind) end
 
 ---socket:status() -> websocket_status | nil
----Reference: api/websocket.md:55
+---Reference: api/websocket.md:58
 ---@return Dylanhook.websocket_status|nil
 function _dh_websocket:status() end
 
@@ -1254,12 +1254,12 @@ function base64.encode(bytes) end
 function client.username() end
 
 ---clipboard.read() -> string | nil
----Reference: api/clipboard.md:27
+---Reference: api/clipboard.md:28
 ---@return string|nil
 function clipboard.read() end
 
 ---clipboard.write(text: string) -> true | nil
----Reference: api/clipboard.md:37
+---Reference: api/clipboard.md:38
 ---@param text string
 ---@return true|nil
 function clipboard.write(text) end
@@ -1279,24 +1279,24 @@ function color.hsv(h, s, v, a) end
 function config.active() end
 
 ---config.delete(name: string) -> config_operation | nil
----Reference: api/config.md:67
+---Reference: api/config.md:72
 ---@param name string
 ---@return Dylanhook.config_operation|nil
 function config.delete(name) end
 
 ---config.export() -> string | nil
----Reference: api/config.md:96
+---Reference: api/config.md:101
 ---@return string|nil
 function config.export() end
 
 ---config.import(data: string) -> config_operation | nil
----Reference: api/config.md:112
+---Reference: api/config.md:117
 ---@param data string
 ---@return Dylanhook.config_operation|nil
 function config.import(data) end
 
 ---config.last_result() -> config_result | nil
----Reference: api/config.md:190
+---Reference: api/config.md:203
 ---@return Dylanhook.config_result|nil
 function config.last_result() end
 
@@ -1312,14 +1312,14 @@ function config.list() end
 function config.load(name) end
 
 ---config.rename(name: string, new_name: string) -> config_operation | nil
----Reference: api/config.md:77
+---Reference: api/config.md:82
 ---@param name string
 ---@param new_name string
 ---@return Dylanhook.config_operation|nil
 function config.rename(name, new_name) end
 
 ---config.reset() -> config_operation | nil
----Reference: api/config.md:87
+---Reference: api/config.md:92
 ---@return Dylanhook.config_operation|nil
 function config.reset() end
 
@@ -1330,7 +1330,7 @@ function config.reset() end
 function config.save(name) end
 
 ---config.value(id: string, type: string, default: boolean | number | string | color) -> config_value
----Reference: api/config.md:223
+---Reference: api/config.md:236
 ---@param id string
 ---@param type string
 ---@param default boolean|number|string|Dylanhook.color
@@ -1636,14 +1636,14 @@ function globals.time_to_ticks(seconds) end
 function hash.sha256(bytes) end
 
 ---http.get(url: string, callback: function(response: http_response)) -> subscription | nil
----Reference: api/http.md:12
+---Reference: api/http.md:14
 ---@param url string
 ---@param callback fun(response: Dylanhook.http_response)
 ---@return Dylanhook.subscription|nil
 function http.get(url, callback) end
 
 ---http.get(url: string, options: table, callback: function(response: http_response)) -> subscription | nil
----Reference: api/http.md:13
+---Reference: api/http.md:15
 ---@param url string
 ---@param options table
 ---@param callback fun(response: Dylanhook.http_response)
@@ -1651,7 +1651,7 @@ function http.get(url, callback) end
 function http.get(url, options, callback) end
 
 ---http.post(url: string, body: string, callback: function(response: http_response)) -> subscription | nil
----Reference: api/http.md:19
+---Reference: api/http.md:21
 ---@param url string
 ---@param body string
 ---@param callback fun(response: Dylanhook.http_response)
@@ -1659,7 +1659,7 @@ function http.get(url, options, callback) end
 function http.post(url, body, callback) end
 
 ---http.post(url: string, body: string, options: table, callback: function(response: http_response)) -> subscription | nil
----Reference: api/http.md:20
+---Reference: api/http.md:22
 ---@param url string
 ---@param body string
 ---@param options table
@@ -1668,19 +1668,19 @@ function http.post(url, body, callback) end
 function http.post(url, body, options, callback) end
 
 ---http.progress(request: subscription) -> http_progress | nil
----Reference: api/http.md:133
+---Reference: api/http.md:135
 ---@param request Dylanhook.subscription
 ---@return Dylanhook.http_progress|nil
 function http.progress(request) end
 
 ---http.read(request: subscription) -> string | false | nil
----Reference: api/http.md:155
+---Reference: api/http.md:157
 ---@param request Dylanhook.subscription
 ---@return string|false|nil
 function http.read(request) end
 
 ---http.request(options: table, callback: function(response: http_response)) -> subscription | nil
----Reference: api/http.md:29
+---Reference: api/http.md:31
 ---@param options table
 ---@param callback fun(response: Dylanhook.http_response)
 ---@return Dylanhook.subscription|nil
@@ -1842,14 +1842,14 @@ function math.remap(value, input_minimum, input_maximum, output_minimum, output_
 function math.round(value, decimals) end
 
 ---memory.find_pattern(module: string, pattern: string) -> cdata | nil
----Reference: api/memory.md:255
+---Reference: api/memory.md:256
 ---@param module string
 ---@param pattern string
 ---@return ffi.cdata*|nil
 function memory.find_pattern(module, pattern) end
 
 ---memory.hook(target: cdata, returns: string, arguments: string[], callback: function(...: any)) -> function_hook
----Reference: api/memory.md:314
+---Reference: api/memory.md:315
 ---@param target ffi.cdata*
 ---@param returns string
 ---@param arguments (string)[]
@@ -1858,7 +1858,7 @@ function memory.find_pattern(module, pattern) end
 function memory.hook(target, returns, arguments, callback) end
 
 ---memory.interface(module: string, name: string) -> cdata | nil
----Reference: api/memory.md:291
+---Reference: api/memory.md:292
 ---@param module string
 ---@param name string
 ---@return ffi.cdata*|nil
@@ -2556,7 +2556,7 @@ function schema.field(module, class, path) end
 function schema.fields(module, class, cursor) end
 
 ---script.budget() -> execution_budget
----Reference: api/script.md:97
+---Reference: api/script.md:100
 ---@return Dylanhook.execution_budget
 function script.budget() end
 
@@ -2566,22 +2566,22 @@ function script.budget() end
 function script.info() end
 
 ---script.list() -> script_entry[]
----Reference: api/script.md:39
+---Reference: api/script.md:41
 ---@return (Dylanhook.script_entry)[]
 function script.list() end
 
 ---script.reload() -> true | nil
----Reference: api/script.md:58
+---Reference: api/script.md:60
 ---@return true|nil
 function script.reload() end
 
 ---script.stats() -> execution_statistics
----Reference: api/script.md:135
+---Reference: api/script.md:138
 ---@return Dylanhook.execution_statistics
 function script.stats() end
 
 ---script.unload() -> true | nil
----Reference: api/script.md:72
+---Reference: api/script.md:75
 ---@return true|nil
 function script.unload() end
 
@@ -2633,8 +2633,15 @@ function timer.every(seconds, callback) end
 ---@return table|nil
 function trace.bullet(from, to, options) end
 
+---trace.exposure(shooter: entity, origin: vec3) -> boolean | nil
+---Reference: api/trace.md:259
+---@param shooter Dylanhook.entity
+---@param origin Dylanhook.vec3
+---@return boolean|nil
+function trace.exposure(shooter, origin) end
+
 ---trace.grenade(throw: table) -> table | nil
----Reference: api/trace.md:323
+---Reference: api/trace.md:384
 ---@param throw table
 ---@return table|nil
 function trace.grenade(throw) end
@@ -2658,7 +2665,7 @@ function trace.hull(from, to, mins, maxs, options) end
 function trace.line(from, to, options) end
 
 ---trace.request(kind: string, from: vec3, to: vec3, options: table | nil = nil) -> trace_request | nil
----Reference: api/trace.md:370
+---Reference: api/trace.md:431
 ---@param kind string
 ---@param from Dylanhook.vec3
 ---@param to Dylanhook.vec3
@@ -2667,7 +2674,7 @@ function trace.line(from, to, options) end
 function trace.request(kind, from, to, options) end
 
 ---trace.scale_damage(target: entity, damage: number, hitgroup: integer, options: table | nil = nil) -> number | nil
----Reference: api/trace.md:259
+---Reference: api/trace.md:320
 ---@param target Dylanhook.entity
 ---@param damage number
 ---@param hitgroup integer
@@ -2699,7 +2706,7 @@ function trace.smoke_density(from, to) end
 function trace.sphere(from, to, radius, options) end
 
 ---trace.surface_probe(from: vec3, to: vec3) -> table | nil
----Reference: api/trace.md:297
+---Reference: api/trace.md:358
 ---@param from Dylanhook.vec3
 ---@param to Dylanhook.vec3
 ---@return table|nil
@@ -2739,7 +2746,7 @@ function weapon.active() end
 function weapon.classes() end
 
 ---websocket.connect(options: websocket_options) -> websocket | nil
----Reference: api/websocket.md:11
+---Reference: api/websocket.md:14
 ---@param options Dylanhook.websocket_options
 ---@return Dylanhook.websocket|nil
 function websocket.connect(options) end

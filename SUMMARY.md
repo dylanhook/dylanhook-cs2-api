@@ -6,6 +6,7 @@
 * [Your first script](getting-started.md)
 * [Script basics](concepts.md)
 * [Development](development.md)
+* [Workshop scripts](workshop.md)
 * [Editor completion](editor/README.md)
 * [API reference](api/README.md)
 

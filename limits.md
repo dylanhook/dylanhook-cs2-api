@@ -59,7 +59,8 @@ An `.all` menu control counts once, even when several pages display it. Registra
 ## Execution mode
 
 **allow unsafe scripts** is applied when a script loads. Imported profiles cannot
-turn it on.
+turn it on. A [workshop script](workshop.md) runs in unsafe mode only when it
+holds `loadstring`, `ffi`, `hooks` or `panorama`.
 
 [`script.budget()` and `script.stats()`](api/script.md) report the active mode,
 work use and completed callback timings. Text source remains capped at 16 MiB and
@@ -131,6 +132,7 @@ argument limits still apply in both modes.
 | Path preparation (`render.polygon` and the other path constructors) | 128 + floor(path commands / 16) |
 | `game.grenade_path` | 64, plus 1 per started 16 points and contacts |
 | `trace.grenade` | 128, plus 1 per started 16 points and contacts |
+| `trace.exposure` | 128 |
 | `game.grenade_warnings` | 16 |
 | `game.catalog` | 64 per page |
 | `schema.fields` | 32, plus 1 per returned field and 1 per started 512 fields in the class |
@@ -188,7 +190,7 @@ measurements. FFI calls are outside these execution limits. See
 | Custom fonts | Eight per script. See [font sizes](api/render.md#renderload_font). |
 | Bundled font file | 4 MiB, shares the custom-font count |
 | Text layout | 4,096 text bytes per layout, shares the renderer's text caches |
-| Clipboard text | 1 MiB per operation, unsafe mode required |
+| Clipboard text | 1 MiB per operation, needs **allow unsafe scripts** or a workshop script's `clipboard` permission |
 | HTTP body | 1 MiB request, up to 8 MiB buffered response. Streaming retains one 64 KiB chunk and uses the requested total limit. |
 | HTTP URL | 8,192 bytes, also for WebSocket URLs |
 | HTTP and WebSocket timeout | 1 through 120,000 ms |

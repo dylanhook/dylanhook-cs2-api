@@ -53,13 +53,18 @@ config.load(name: string) -> config_operation | nil
 ```
 
 Queues a normal config load, including its saved script selection. It can
-replace or unload the calling script. A refused config or script candidate
-leaves the current settings and scripts unchanged. Missing fields use their
-declaration defaults.
+replace or unload the calling script. A refused config leaves the current
+settings and scripts unchanged. Saved configs and exports are encrypted: one
+changed or damaged after it was written is refused with
+`"config_unauthenticated"`, and one from an older version, or anything that is
+not a config, with `"foreign_format"`. A saved script that is missing, or that fails
+to start, is skipped and the rest of the config loads; the console names the
+script and the reason. Missing fields use their declaration defaults.
 
 Script-initiated loads cannot grant unsafe permission. A standard caller loads
 standard scripts. An unsafe caller can retain unsafe permission only while
-**allow unsafe scripts** is enabled.
+**allow unsafe scripts** is enabled. A [workshop](../workshop.md) caller loads
+scripts with at most the permissions it holds itself.
 
 ## config.delete
 
@@ -112,8 +117,16 @@ has been copied to Lua, including failed Lua transfers.
 config.import(data: string) -> config_operation | nil
 ```
 
-Queues a native config share import. Uses the same validation and script
-replacement as a normal config load. Malformed input produces a failed result
+Queues a native config share import. Uses the same validation as a normal
+config load. The settings apply, and so do the config's workshop scripts the
+user is subscribed to: each one starts, or takes the config's settings if it is
+already running, with the keybinds the config saved for its controls, and never
+with more permissions than the calling script holds. A script whose saved
+settings no longer fit its current version is left out, and the rest of the
+config still applies. Scripts from a lua folder never start, no script stops,
+and every running script the config doesn't name keeps its own settings and
+keybinds. Only loading a config saved on this
+machine replaces the running scripts. Malformed input produces a failed result
 without partially applying settings.
 Requires **allow unsafe scripts**; without it the call raises an error.
 
