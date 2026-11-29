@@ -206,7 +206,10 @@ config.last_result() -> config_result | nil
 The most recent completed native config operation, including operations from
 the menu or another script. Available during setup and render-side callbacks.
 Costs one unit. `operation` is `"save"`, `"load"`, `"delete"`, `"rename"`,
-`"reset"`, `"export"`, `"import"`, `"export_clipboard"` or `"import_clipboard"`.
+`"reset"`, `"export"`, `"import"`, `"export_clipboard"`, `"import_clipboard"`,
+`"export_section_clipboard"`, `"import_section_clipboard"` or `"reset_section"`. The last
+three are a menu tab's right-click import, export and reset of its own settings; their
+`name` is the tab's, and no script can queue them.
 
 Match `id` before treating this as your completion. A replacement script can
 match it against `script.info().config_operation_id`. During replacement setup

@@ -136,7 +136,7 @@ argument limits still apply in both modes.
 | `game.grenade_warnings` | 16 |
 | `game.catalog` | 64 per page |
 | `schema.fields` | 32, plus 1 per returned field and 1 per started 512 fields in the class |
-| Control `info()`, `binds()` and `set_binds()` | 16 |
+| Control `info()`, `binds()`, `set_binds()` and `set_default_binds()` | 16 |
 | `base64.encode`, `base64.decode` | 1 + floor(bytes / 4096) |
 | `hash.sha256` | 16 + floor(bytes / 4096) |
 | `cmd:override_setting`, `cmd:set_target_policy` | 2 |

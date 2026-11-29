@@ -336,17 +336,19 @@ end)
 ## container:multiselect
 
 ```text
-container:multiselect(label: string, options: string[], stable_id: string? = nil) -> control
+container:multiselect(label: string, options: string[], default: boolean[]? = nil, stable_id: string? = nil) -> control
 ```
 
-Creates a multiple-choice control from a dense array of 1-64 option strings. The options are copied at creation and default to all off. `.value` returns a new boolean array in option order.
+Creates a multiple-choice control from a dense array of 1-64 option strings. The options are copied at creation. `default` has exactly one boolean per option and is what a new setting starts with and what a reset restores; without it every option starts off. `.value` returns a new boolean array in option order.
+
+`stable_id` may also be passed third, as `multiselect(label, options, stable_id)`. A fourth argument after it raises an error.
 
 Assign a complete array to change the selection. Editing the returned table alone does not update the control.
 
 Options and values start at index `1`. The assigned value must have exactly one boolean per option. A wrong length or non-boolean entry raises an error.
 
 ```lua
-local details = menu.lua.a:multiselect('details', { 'time', 'map' }, 'details')
+local details = menu.lua.a:multiselect('details', { 'time', 'map' }, { true, false }, 'details')
 
 menu.lua.a:button('select all details', function()
     details.value = { true, true }
@@ -575,6 +577,29 @@ local base = amount:get_base()
 local initial = amount:info().default
 ```
 
+## control:set_default_binds
+
+```text
+control:set_default_binds(bindings: setting_bind[]) -> nil
+```
+
+Declares the keybind rows the control starts with: a new setting gets them,
+a config reset restores them, and so does a profile that saved no rows for the
+control. Available during setup only. Rows follow the
+[`set_binds`](#controlset_binds) shape and validation, and the declaration
+commits only when the load succeeds. Costs 16 units.
+
+A reload with the same declaration leaves the control's rows alone, so a key
+the user cleared or moved stays that way. A changed declaration moves the rows
+only while they still equal the previous declaration. Saving a profile after
+the user removed every default row records that, and loading it keeps them
+removed. `set_options` remaps declared rows by label like the live ones.
+
+```lua
+local wheel = menu.lua.a:checkbox('wheel (bind me)', true, 'wheel')
+wheel:set_default_binds({{key = 0x4A, mode = 'hold'}})
+```
+
 ## control:on_change
 
 ```text
@@ -744,7 +769,7 @@ different list, or a saved keybind without its matching option information,
 refuses the profile. Older profiles containing number-only Lua choice records
 are also refused. Recreate and save those profiles with the current version.
 
-Right-click a checkbox, slider, combobox or multiselect to add a keybind, or use **misc > settings > keybinds**. Color and text controls are not keybind targets.
+Right-click a checkbox, slider, combobox or multiselect to add a keybind, or use **misc > settings > keybinds**. Color and text controls are not keybind targets. A config reset gives each control its declared default value and its [default keybinds](#controlset_default_binds).
 
 See [Saved settings](../concepts.md#saved-settings) for profile behavior. The
 [examples](../examples/README.md) use stable IDs and native menu destinations.

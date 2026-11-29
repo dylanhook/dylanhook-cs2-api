@@ -3,7 +3,7 @@
 Add flags, text, bars or custom measured items to the native player ESP layout. Native names, avatars, health,
 ammo, distance, weapon icons, equipment and flags keep their normal spacing around script
 items. [`esp.chams`](#espchams) and [`esp.glow`](#espglow) decide a player's model
-material and outline.
+material and outline. [`esp.hide_model`](#esphide_model) hides any entity's model.
 
 ## esp.add_flag
 
@@ -241,6 +241,31 @@ esp.glow('scoped', {
 
 This works with the native glow off. Returning `false` removes only Dylanhook's
 outline: the outline the game draws itself, such as on teammates, stays.
+
+## esp.hide_model
+
+```text
+esp.hide_model(value: entity, hidden: boolean) -> boolean
+```
+
+Hides an entity's model, or shows it again. Works on any entity with a model.
+A hidden player also hides the glove and weapons it carries. The model stays
+hidden until shown again, the entity is removed, the level changes or the
+script unloads. Chams do not draw a hidden model, and it casts no shadow,
+unlike returning `'hidden'` from [`esp.chams`](#espchams).
+
+Returns `true` once set, including when showing a model that is not hidden.
+Returns `false` and sets [`why.last()`](why.md) for an entity from an expired
+session or when the script already hides 256 models. Available in every
+callback.
+
+```lua
+local hide = menu.lua.a:checkbox('hide my model', false, 'hide.self')
+on.frame_stage(function()
+    local me = entity.local_player()
+    if me then esp.hide_model(me, hide.value) end
+end)
+```
 
 ## Context, visibility and lifetime
 

@@ -180,6 +180,21 @@ raise an error.
 `false` in paint means the identity is absent from that snapshot. An entity
 outside the snapshot's roster can still exist in the game.
 
+## entity.remove
+
+```text
+entity.remove(value: entity) -> boolean
+```
+
+Removes a client-only entity, such as a prop spawned through `ffi`. The
+removal is queued for the next frame stage, so `on.unload` can remove the
+script's own entities. Requires **allow unsafe scripts** and an active callback.
+
+Returns `true` once queued. Returns `false` and sets [`why.last()`](why.md) for
+an entity from an expired session, a networked entity, a full queue, or a game
+build that does not support removal. An entity already gone when the removal
+runs, or a level change before it, skips the removal.
+
 ## entity.designer_name
 
 ```text

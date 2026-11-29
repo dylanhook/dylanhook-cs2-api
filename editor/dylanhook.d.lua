@@ -499,24 +499,24 @@ function _dh_cvar:set_string(value) end
 local _dh_entity = {}
 
 ---value:address() -> cdata | nil
----Reference: api/entity.md:270
+---Reference: api/entity.md:285
 ---@return ffi.cdata*|nil
 function _dh_entity:address() end
 
 ---value:get_schema(path: string) -> boolean | number | string | vec2 | vec3 | color | entity | table | nil
----Reference: api/entity.md:212
+---Reference: api/entity.md:227
 ---@param path string
 ---@return boolean|number|string|Dylanhook.vec2|Dylanhook.vec3|Dylanhook.color|Dylanhook.entity|table|nil
 function _dh_entity:get_schema(path) end
 
 ---entity:is_a(class: string) -> boolean | nil
----Reference: api/entity.md:662
+---Reference: api/entity.md:677
 ---@param class string
 ---@return boolean|nil
 function _dh_entity:is_a(class) end
 
 ---value:set_schema(path: string, new_value: boolean | number | vec2 | vec3 | color) -> true | nil
----Reference: api/entity.md:253
+---Reference: api/entity.md:268
 ---@param path string
 ---@param new_value boolean|number|Dylanhook.vec2|Dylanhook.vec3|Dylanhook.color
 ---@return true|nil
@@ -601,7 +601,7 @@ function _dh_image_request:take() end
 local _dh_menu_container = {}
 
 ---container:button(label: string, callback: function()) -> control
----Reference: api/menu.md:389
+---Reference: api/menu.md:391
 ---@param label string
 ---@param callback fun()
 ---@return Dylanhook.menu_control
@@ -616,7 +616,7 @@ function _dh_menu_container:button(label, callback) end
 function _dh_menu_container:checkbox(label, default, stable_id) end
 
 ---container:color(label: string, default: color, stable_id: string? = nil) -> control
----Reference: api/menu.md:359
+---Reference: api/menu.md:361
 ---@param label string
 ---@param default Dylanhook.color
 ---@param stable_id? string|nil
@@ -633,18 +633,19 @@ function _dh_menu_container:color(label, default, stable_id) end
 function _dh_menu_container:combobox(label, options, default, stable_id) end
 
 ---container:label(text: string) -> control
----Reference: api/menu.md:399
+---Reference: api/menu.md:401
 ---@param text string
 ---@return Dylanhook.menu_control
 function _dh_menu_container:label(text) end
 
----container:multiselect(label: string, options: string[], stable_id: string? = nil) -> control
+---container:multiselect(label: string, options: string[], default: boolean[]? = nil, stable_id: string? = nil) -> control
 ---Reference: api/menu.md:339
 ---@param label string
 ---@param options (string)[]
+---@param default? (boolean)[]|nil
 ---@param stable_id? string|nil
 ---@return Dylanhook.menu_control
-function _dh_menu_container:multiselect(label, options, stable_id) end
+function _dh_menu_container:multiselect(label, options, default, stable_id) end
 
 ---container:slider(label: string, min: number, max: number, default: number, step: number = 1, stable_id: string? = nil) -> control
 ---Reference: api/menu.md:307
@@ -658,7 +659,7 @@ function _dh_menu_container:multiselect(label, options, stable_id) end
 function _dh_menu_container:slider(label, min, max, default, step, stable_id) end
 
 ---container:text(label: string, default: string = '', max_length: integer = 256, stable_id: string? = nil) -> control
----Reference: api/menu.md:379
+---Reference: api/menu.md:381
 ---@param label string
 ---@param default? string
 ---@param max_length? integer
@@ -673,73 +674,79 @@ function _dh_menu_container:text(label, default, max_length, stable_id) end
 local _dh_menu_control = {}
 
 ---control:binds() -> setting_bind[]
----Reference: api/menu.md:535
+---Reference: api/menu.md:537
 ---@return (Dylanhook.setting_bind)[]
 function _dh_menu_control:binds() end
 
 ---control:clear_override() -> nil
----Reference: api/menu.md:525
+---Reference: api/menu.md:527
 ---@return nil
 function _dh_menu_control:clear_override() end
 
 ---control:get_base() -> boolean | number | boolean[] | color | string
----Reference: api/menu.md:449
+---Reference: api/menu.md:451
 ---@return boolean|number|(boolean)[]|Dylanhook.color|string
 function _dh_menu_control:get_base() end
 
 ---control:get_keybind_value() -> boolean | number | boolean[] | color | string
----Reference: api/menu.md:462
+---Reference: api/menu.md:464
 ---@return boolean|number|(boolean)[]|Dylanhook.color|string
 function _dh_menu_control:get_keybind_value() end
 
 ---control:info() -> control_info
----Reference: api/menu.md:474
+---Reference: api/menu.md:476
 ---@return Dylanhook.control_info
 function _dh_menu_control:info() end
 
 ---control:on_change(callback: function()) -> subscription
----Reference: api/menu.md:581
+---Reference: api/menu.md:606
 ---@param callback fun()
 ---@return Dylanhook.subscription
 function _dh_menu_control:on_change(callback) end
 
 ---control:on_submit(callback: function(text: string)) -> subscription
----Reference: api/menu.md:617
+---Reference: api/menu.md:642
 ---@param callback fun(text: string)
 ---@return Dylanhook.subscription
 function _dh_menu_control:on_submit(callback) end
 
 ---control:override(value: boolean | number | boolean[] | color | string) -> nil
----Reference: api/menu.md:508
+---Reference: api/menu.md:510
 ---@param value boolean|number|(boolean)[]|Dylanhook.color|string
 ---@return nil
 function _dh_menu_control:override(value) end
 
 ---control:set_binds(bindings: setting_bind[]) -> nil
----Reference: api/menu.md:547
+---Reference: api/menu.md:549
 ---@param bindings (Dylanhook.setting_bind)[]
 ---@return nil
 function _dh_menu_control:set_binds(bindings) end
 
+---control:set_default_binds(bindings: setting_bind[]) -> nil
+---Reference: api/menu.md:583
+---@param bindings (Dylanhook.setting_bind)[]
+---@return nil
+function _dh_menu_control:set_default_binds(bindings) end
+
 ---control:set_format(format: string)
----Reference: api/menu.md:659
+---Reference: api/menu.md:684
 ---@param format string
 function _dh_menu_control:set_format(format) end
 
 ---control:set_options(options: string[], selection: integer | boolean[] | nil = nil, default: integer | boolean[] | nil = nil)
----Reference: api/menu.md:684
+---Reference: api/menu.md:709
 ---@param options (string)[]
 ---@param selection? integer|(boolean)[]|nil
 ---@param default? integer|(boolean)[]|nil
 function _dh_menu_control:set_options(options, selection, default) end
 
 ---control:set_placeholder(text: string)
----Reference: api/menu.md:646
+---Reference: api/menu.md:671
 ---@param text string
 function _dh_menu_control:set_placeholder(text) end
 
 ---checkbox:with_color(default: color, stable_id: string? = nil) -> control
----Reference: api/menu.md:367
+---Reference: api/menu.md:369
 ---@param default Dylanhook.color
 ---@param stable_id? string|nil
 ---@return Dylanhook.menu_control
@@ -833,28 +840,28 @@ function _dh_path:release() end
 local _dh_player_preferences = {}
 
 ---preferences:clear_override() -> boolean | nil
----Reference: api/entity.md:719
+---Reference: api/entity.md:734
 ---@return boolean|nil
 function _dh_player_preferences:clear_override() end
 
 ---preferences:get() -> table | nil
----Reference: api/entity.md:715
+---Reference: api/entity.md:730
 ---@return table|nil
 function _dh_player_preferences:get() end
 
 ---preferences:get_base() -> table | nil
----Reference: api/entity.md:716
+---Reference: api/entity.md:731
 ---@return table|nil
 function _dh_player_preferences:get_base() end
 
 ---preferences:override(values: table) -> boolean | nil
----Reference: api/entity.md:718
+---Reference: api/entity.md:733
 ---@param values table
 ---@return boolean|nil
 function _dh_player_preferences:override(values) end
 
 ---preferences:set(values: table) -> boolean | nil
----Reference: api/entity.md:717
+---Reference: api/entity.md:732
 ---@param values table
 ---@return boolean|nil
 function _dh_player_preferences:set(values) end
@@ -1330,7 +1337,7 @@ function config.reset() end
 function config.save(name) end
 
 ---config.value(id: string, type: string, default: boolean | number | string | color) -> config_value
----Reference: api/config.md:236
+---Reference: api/config.md:239
 ---@param id string
 ---@param type string
 ---@param default boolean|number|string|Dylanhook.color
@@ -1381,12 +1388,12 @@ function cvar.get(name) end
 function entity.at(index) end
 
 ---entity.controllers() -> table | nil
----Reference: api/entity.md:584
+---Reference: api/entity.md:599
 ---@return table|nil
 function entity.controllers() end
 
 ---entity.designer_name(value: entity) -> string | false | nil
----Reference: api/entity.md:186
+---Reference: api/entity.md:201
 ---@param value Dylanhook.entity
 ---@return string|false|nil
 function entity.designer_name(value) end
@@ -1399,7 +1406,7 @@ function entity.designer_name(value) end
 function entity.find_by_class(class, include_derived) end
 
 ---entity.get_all() -> table | false | nil
----Reference: api/entity.md:641
+---Reference: api/entity.md:656
 ---@return table|false|nil
 function entity.get_all() end
 
@@ -1417,7 +1424,7 @@ function entity.get_all_by_class(class, include_derived) end
 function entity.index(value) end
 
 ---entity.local_controller() -> entity | nil
----Reference: api/entity.md:596
+---Reference: api/entity.md:611
 ---@return Dylanhook.entity|nil
 function entity.local_controller() end
 
@@ -1435,6 +1442,12 @@ function entity.planted_c4() end
 ---Reference: api/entity.md:77
 ---@return table
 function entity.players() end
+
+---entity.remove(value: entity) -> boolean
+---Reference: api/entity.md:186
+---@param value Dylanhook.entity
+---@return boolean
+function entity.remove(value) end
 
 ---entity.valid(value: entity) -> boolean
 ---Reference: api/entity.md:172
@@ -1483,6 +1496,13 @@ function esp.chams(id, options) end
 ---@param options table
 ---@return Dylanhook.subscription
 function esp.glow(id, options) end
+
+---esp.hide_model(value: entity, hidden: boolean) -> boolean
+---Reference: api/esp.md:248
+---@param value Dylanhook.entity
+---@param hidden boolean
+---@return boolean
+function esp.hide_model(value, hidden) end
 
 ---fs.exists(name: string | number) -> boolean | nil
 ---Reference: api/resources.md:167
@@ -2025,13 +2045,13 @@ function on.unload(callback) end
 function panorama.run(source, panel_id) end
 
 ---player.armor(pawn: entity) -> integer | nil
----Reference: api/entity.md:396
+---Reference: api/entity.md:411
 ---@param pawn Dylanhook.entity
 ---@return integer|nil
 function player.armor(pawn) end
 
 ---player.avatar(controller: entity) -> image_request | nil
----Reference: api/entity.md:690
+---Reference: api/entity.md:705
 ---@param controller Dylanhook.entity
 ---@return Dylanhook.image_request|nil
 function player.avatar(controller) end
@@ -2044,7 +2064,7 @@ function player.avatar(controller) end
 function player.bone_position(pawn, bone) end
 
 ---player.bounding_box(pawn: entity) -> (x: number, y: number, width: number, height: number) | nil
----Reference: api/entity.md:515
+---Reference: api/entity.md:530
 ---@param pawn Dylanhook.entity
 ---@return number|nil
 ---@return number|nil
@@ -2053,25 +2073,25 @@ function player.bone_position(pawn, bone) end
 function player.bounding_box(pawn) end
 
 ---player.eye_position(pawn: entity) -> vec3 | nil
----Reference: api/entity.md:364
+---Reference: api/entity.md:379
 ---@param pawn Dylanhook.entity
 ---@return Dylanhook.vec3|nil
 function player.eye_position(pawn) end
 
 ---player.flags(pawn: entity) -> number | nil
----Reference: api/entity.md:418
+---Reference: api/entity.md:433
 ---@param pawn Dylanhook.entity
 ---@return number|nil
 function player.flags(pawn) end
 
 ---player.flash_duration(pawn: entity) -> number | nil
----Reference: api/entity.md:440
+---Reference: api/entity.md:455
 ---@param pawn Dylanhook.entity
 ---@return number|nil
 function player.flash_duration(pawn) end
 
 ---player.health(pawn: entity) -> integer | nil
----Reference: api/entity.md:298
+---Reference: api/entity.md:313
 ---@param pawn Dylanhook.entity
 ---@return integer|nil
 function player.health(pawn) end
@@ -2091,49 +2111,49 @@ function player.hitbox_capsule(pawn, hitbox_id) end
 function player.hitbox_position(pawn, hitbox_id) end
 
 ---player.info(controller: entity) -> table | nil
----Reference: api/entity.md:606
+---Reference: api/entity.md:621
 ---@param controller Dylanhook.entity
 ---@return table|nil
 function player.info(controller) end
 
 ---player.is_alive(pawn: entity) -> boolean | nil
----Reference: api/entity.md:328
+---Reference: api/entity.md:343
 ---@param pawn Dylanhook.entity
 ---@return boolean|nil
 function player.is_alive(pawn) end
 
 ---player.is_local(value: entity) -> boolean | nil
----Reference: api/entity.md:350
+---Reference: api/entity.md:365
 ---@param value Dylanhook.entity
 ---@return boolean|nil
 function player.is_local(value) end
 
 ---player.is_scoped(pawn: entity) -> boolean | nil
----Reference: api/entity.md:431
+---Reference: api/entity.md:446
 ---@param pawn Dylanhook.entity
 ---@return boolean|nil
 function player.is_scoped(pawn) end
 
 ---player.model_status() -> table | nil
----Reference: api/entity.md:813
+---Reference: api/entity.md:828
 ---@return table|nil
 function player.model_status() end
 
 ---player.name(pawn: entity) -> string | nil
----Reference: api/entity.md:338
+---Reference: api/entity.md:353
 ---@param pawn Dylanhook.entity
 ---@return string|nil
 function player.name(pawn) end
 
 ---player.observing(controller: entity) -> (target: entity | nil, mode: integer) | nil
----Reference: api/entity.md:540
+---Reference: api/entity.md:555
 ---@param controller Dylanhook.entity
 ---@return Dylanhook.entity|nil|nil
 ---@return integer|nil
 function player.observing(controller) end
 
 ---player.origin(pawn: entity) -> vec3 | nil
----Reference: api/entity.md:383
+---Reference: api/entity.md:398
 ---@param pawn Dylanhook.entity
 ---@return Dylanhook.vec3|nil
 function player.origin(pawn) end
@@ -2145,7 +2165,7 @@ function player.origin(pawn) end
 function player.pose(pawn) end
 
 ---player.preferences(controller: entity) -> player_preferences | nil
----Reference: api/entity.md:714
+---Reference: api/entity.md:729
 ---@param controller Dylanhook.entity
 ---@return Dylanhook.player_preferences|nil
 function player.preferences(controller) end
@@ -2157,49 +2177,49 @@ function player.preferences(controller) end
 function player.records(pawn) end
 
 ---player.relation(pawn: entity) -> string | nil
----Reference: api/entity.md:678
+---Reference: api/entity.md:693
 ---@param pawn Dylanhook.entity
 ---@return string|nil
 function player.relation(pawn) end
 
 ---player.set_model(path: string | nil) -> boolean | nil
----Reference: api/entity.md:767
+---Reference: api/entity.md:782
 ---@param path string|nil
 ---@return boolean|nil
 function player.set_model(path) end
 
 ---player.spectators(target: entity) -> table | nil
----Reference: api/entity.md:554
+---Reference: api/entity.md:569
 ---@param target Dylanhook.entity
 ---@return table|nil
 function player.spectators(target) end
 
 ---player.steam_id(pawn: entity) -> string | nil
----Reference: api/entity.md:318
+---Reference: api/entity.md:333
 ---@param pawn Dylanhook.entity
 ---@return string|nil
 function player.steam_id(pawn) end
 
 ---player.team(pawn: entity) -> integer | nil
----Reference: api/entity.md:308
+---Reference: api/entity.md:323
 ---@param pawn Dylanhook.entity
 ---@return integer|nil
 function player.team(pawn) end
 
 ---player.velocity(pawn: entity) -> vec3 | nil
----Reference: api/entity.md:405
+---Reference: api/entity.md:420
 ---@param pawn Dylanhook.entity
 ---@return Dylanhook.vec3|nil
 function player.velocity(pawn) end
 
 ---player.visible(pawn: entity) -> boolean | nil
----Reference: api/entity.md:501
+---Reference: api/entity.md:516
 ---@param pawn Dylanhook.entity
 ---@return boolean|nil
 function player.visible(pawn) end
 
 ---player.weapon_info(pawn: entity) -> table | false | nil
----Reference: api/entity.md:450
+---Reference: api/entity.md:465
 ---@param pawn Dylanhook.entity
 ---@return table|false|nil
 function player.weapon_info(pawn) end
