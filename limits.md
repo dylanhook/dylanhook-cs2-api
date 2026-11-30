@@ -59,8 +59,8 @@ An `.all` menu control counts once, even when several pages display it. Registra
 ## Execution mode
 
 **allow unsafe scripts** is applied when a script loads. Imported profiles cannot
-turn it on. A [workshop script](workshop.md) runs in unsafe mode only when it
-holds `loadstring`, `ffi`, `hooks` or `panorama`.
+turn it on. A [workshop script](workshop.md) runs in unsafe mode whenever the
+setting is on when it loads.
 
 [`script.budget()` and `script.stats()`](api/script.md) report the active mode,
 work use and completed callback timings. Text source remains capped at 16 MiB and
@@ -71,8 +71,13 @@ precompiled bytecode is not supported.
 | Work | Instruction allowance | Elapsed-time warning |
 | --- | ---: | ---: |
 | Source setup | 4,194,304 | 50 ms |
-| `paint`, `paint_above_menu`, `unload` | 262,144 per callback | 2 ms |
-| Other callbacks | 262,144 per callback | 1 ms |
+| `paint`, `paint_above_menu`, `unload` | 262,144 per dispatch | 2 ms per callback |
+| Other callbacks | 262,144 per dispatch | 1 ms per callback |
+
+A dispatch runs every callback the script registered for one event. They share
+one instruction and native-work allowance in registration order. Splitting work
+into more callbacks of the same kind does not add allowance. When the allowance
+runs out, the remaining callbacks are skipped for that dispatch.
 
 Exceeding the instruction allowance rejects a load or disables the callback. An elapsed-time warning is reported after successful completion and doesn't disable it. `pcall` cannot reset an exhausted instruction allowance. Pattern matching counts its backtracking steps as instructions, so `string.find` and its relatives cannot run past the allowance inside one native call.
 
@@ -87,7 +92,8 @@ Ordinary paint has its own allowance.
 
 ## Native calls
 
-Standard mode permits **256 units per callback** and **4,096 during setup**.
+Standard mode permits **256 units per dispatch**, shared by every callback of
+that event, and **4,096 during setup**.
 Unsafe mode keeps the same values for measurement but does not stop the callback
 when they are crossed. Not every API call has a native-work charge. Resource and
 argument limits still apply in both modes.

@@ -201,7 +201,7 @@ instruction limits. `script.budget()` reports:
 
 FFI, `loadstring`, HTTP and [WebSocket](websocket.md) also require unsafe mode
 in a local script. A [workshop script](../workshop.md) gets them per permission,
-and runs in unsafe mode only when it holds a reviewed one.
+and runs in unsafe mode whenever **allow unsafe scripts** is on.
 
 API-specific limits still apply. This includes request sizes, textures,
 registrations, files and schema capture limits. Unsafe mode cannot protect the

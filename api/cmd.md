@@ -671,9 +671,10 @@ never changes the saved value or other commands.
 
 Among the settings that accept one are anti-aim's enable, auto peek, fast walk,
 straight throw, quick stop, air duck, bhop, circle strafe, ramp boost, fast
-ladder, standalone air stop, the air strafe settings and the seven movement
-assists: edge bug, jump bug, edge jump, stop at edge, long jump, no fall damage
-and reduce land penalty. `command_override` is the authority. A
+ladder, standalone air stop, pixel surf, the air strafe settings, the
+seven movement assists (edge bug, jump bug, edge jump, stop at edge, long jump,
+no fall damage and reduce land penalty) and the edge bug assist.
+`command_override` is the authority. A
 feature turned off for one command runs its own off path on that command, the
 way switching it off would: auto peek drops its recorded cover, and anti-aim
 does not fake that command and hands the camera back. Turned on for one command, a

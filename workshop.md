@@ -54,9 +54,12 @@ url could not be read for its host
 
 ## Execution mode
 
-A workshop script runs in standard mode unless it holds `loadstring`, `ffi`,
-`hooks` or `panorama`. With only `http` or `clipboard` it keeps the standard Lua
-memory, instruction and native-work limits. See [Limits](limits.md).
+A workshop script runs in unsafe mode when **allow unsafe scripts** is on when
+it loads, whatever permissions it holds. With the setting off it runs in
+standard mode. See [Limits](limits.md).
+
+Unsafe mode lifts the execution limits only. It grants no permission the
+version was not published with.
 
 ## Files and modules
 
