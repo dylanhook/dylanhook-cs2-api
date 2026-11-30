@@ -72,7 +72,8 @@ plus 1 per argument, as well as the output allowance described below.
 
 Each message can contain up to 4096 bytes. An embedded NUL byte raises an argument error. An empty string is accepted and uses one output allowance, but adds no game console line.
 
-The four logging functions and [`notify.screen`](notify.md#notifyscreen) share
+The four logging functions, [`notify.screen`](notify.md#notifyscreen) and
+[`notify.chat`](notify.md#notifychat) share
 8 calls per callback and a burst allowance of 256 calls, refilling at 64 calls
 per second of monotonic time. There is no lifetime output limit. Source-loading
 messages use a separate 256-call setup allowance and do not consume the callback

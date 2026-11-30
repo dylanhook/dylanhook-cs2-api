@@ -180,6 +180,7 @@ measurements. FFI calls are outside these execution limits. See
 | Console output | 4,096 bytes per call, 8 calls per callback, burst of 256 calls refilling at 64 calls/second |
 | Source-loading output | Separate allowance of 256 calls during setup |
 | Screen notification | 160 bytes per message, shares the console call allowance |
+| Chat line | 255 text bytes and 32 arguments per line, 16 lines queued across all scripts, shares the console call allowance |
 | Rendered text | 4,096 bytes per call |
 | `console.exec` command | 4,096 bytes |
 | Lifecycle queue | 128 pending `script.reload`, `script.unload` and config operations across all scripts |
@@ -206,7 +207,7 @@ measurements. FFI calls are outside these execution limits. See
 | Loaded sound clips | 16 clips and 8 MiB of decoded samples per script |
 | Playing local sounds | Four voices shared by all scripts and built-in local audio |
 
-Console messages and screen notifications share the callback output allowance.
+Console messages, screen notifications and chat lines share the callback output allowance.
 Unused time cannot accumulate past the burst capacity. Output throttling returns
 `nil` with the reason in `why.last()` instead of disabling the callback.
 

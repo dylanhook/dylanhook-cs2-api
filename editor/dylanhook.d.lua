@@ -1351,7 +1351,7 @@ function config.value(id, type, default) end
 function console.error(text) end
 
 ---console.exec(...: string | number) -> no values
----Reference: api/console.md:103
+---Reference: api/console.md:104
 ---@param ... string|number
 function console.exec(...) end
 
@@ -1362,7 +1362,7 @@ function console.exec(...) end
 function console.log(text) end
 
 ---console.register(name: string, callback: function(...: string), help: string = "") -> subscription
----Reference: api/console.md:124
+---Reference: api/console.md:125
 ---@param name string
 ---@param callback fun(...: string)
 ---@param help? string
@@ -1932,6 +1932,12 @@ function menu.settings(prefix, cursor) end
 ---Reference: api/menu.md:139
 ---@return Dylanhook.menu_theme|nil
 function menu.theme() end
+
+---notify.chat(...: string | number | color) -> true | nil
+---Reference: api/notify.md:45
+---@param ... string|number|Dylanhook.color
+---@return true|nil
+function notify.chat(...) end
 
 ---notify.screen(text: string | number) -> true | nil
 ---Reference: api/notify.md:8
