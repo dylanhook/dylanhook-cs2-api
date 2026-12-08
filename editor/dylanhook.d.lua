@@ -541,7 +541,7 @@ function _dh_font:release() end
 local _dh_function_hook = {}
 
 ---hook:remove() -> boolean
----Reference: api/memory.md:417
+---Reference: api/memory.md:419
 ---@return boolean
 function _dh_function_hook:remove() end
 
@@ -601,14 +601,14 @@ function _dh_image_request:take() end
 local _dh_menu_container = {}
 
 ---container:button(label: string, callback: function()) -> control
----Reference: api/menu.md:391
+---Reference: api/menu.md:394
 ---@param label string
 ---@param callback fun()
 ---@return Dylanhook.menu_control
 function _dh_menu_container:button(label, callback) end
 
 ---container:checkbox(label: string, default: boolean = false, stable_id: string? = nil) -> control
----Reference: api/menu.md:299
+---Reference: api/menu.md:302
 ---@param label string
 ---@param default? boolean
 ---@param stable_id? string|nil
@@ -616,7 +616,7 @@ function _dh_menu_container:button(label, callback) end
 function _dh_menu_container:checkbox(label, default, stable_id) end
 
 ---container:color(label: string, default: color, stable_id: string? = nil) -> control
----Reference: api/menu.md:361
+---Reference: api/menu.md:364
 ---@param label string
 ---@param default Dylanhook.color
 ---@param stable_id? string|nil
@@ -624,7 +624,7 @@ function _dh_menu_container:checkbox(label, default, stable_id) end
 function _dh_menu_container:color(label, default, stable_id) end
 
 ---container:combobox(label: string, options: string[], default: integer = 1, stable_id: string? = nil) -> control
----Reference: api/menu.md:317
+---Reference: api/menu.md:320
 ---@param label string
 ---@param options (string)[]
 ---@param default? integer
@@ -633,13 +633,13 @@ function _dh_menu_container:color(label, default, stable_id) end
 function _dh_menu_container:combobox(label, options, default, stable_id) end
 
 ---container:label(text: string) -> control
----Reference: api/menu.md:401
+---Reference: api/menu.md:404
 ---@param text string
 ---@return Dylanhook.menu_control
 function _dh_menu_container:label(text) end
 
 ---container:multiselect(label: string, options: string[], default: boolean[]? = nil, stable_id: string? = nil) -> control
----Reference: api/menu.md:339
+---Reference: api/menu.md:342
 ---@param label string
 ---@param options (string)[]
 ---@param default? (boolean)[]|nil
@@ -648,7 +648,7 @@ function _dh_menu_container:label(text) end
 function _dh_menu_container:multiselect(label, options, default, stable_id) end
 
 ---container:slider(label: string, min: number, max: number, default: number, step: number = 1, stable_id: string? = nil) -> control
----Reference: api/menu.md:307
+---Reference: api/menu.md:310
 ---@param label string
 ---@param min number
 ---@param max number
@@ -659,7 +659,7 @@ function _dh_menu_container:multiselect(label, options, default, stable_id) end
 function _dh_menu_container:slider(label, min, max, default, step, stable_id) end
 
 ---container:text(label: string, default: string = '', max_length: integer = 256, stable_id: string? = nil) -> control
----Reference: api/menu.md:381
+---Reference: api/menu.md:384
 ---@param label string
 ---@param default? string
 ---@param max_length? integer
@@ -674,79 +674,79 @@ function _dh_menu_container:text(label, default, max_length, stable_id) end
 local _dh_menu_control = {}
 
 ---control:binds() -> setting_bind[]
----Reference: api/menu.md:537
+---Reference: api/menu.md:540
 ---@return (Dylanhook.setting_bind)[]
 function _dh_menu_control:binds() end
 
 ---control:clear_override() -> nil
----Reference: api/menu.md:527
+---Reference: api/menu.md:530
 ---@return nil
 function _dh_menu_control:clear_override() end
 
 ---control:get_base() -> boolean | number | boolean[] | color | string
----Reference: api/menu.md:451
+---Reference: api/menu.md:454
 ---@return boolean|number|(boolean)[]|Dylanhook.color|string
 function _dh_menu_control:get_base() end
 
 ---control:get_keybind_value() -> boolean | number | boolean[] | color | string
----Reference: api/menu.md:464
+---Reference: api/menu.md:467
 ---@return boolean|number|(boolean)[]|Dylanhook.color|string
 function _dh_menu_control:get_keybind_value() end
 
 ---control:info() -> control_info
----Reference: api/menu.md:476
+---Reference: api/menu.md:479
 ---@return Dylanhook.control_info
 function _dh_menu_control:info() end
 
 ---control:on_change(callback: function()) -> subscription
----Reference: api/menu.md:606
+---Reference: api/menu.md:609
 ---@param callback fun()
 ---@return Dylanhook.subscription
 function _dh_menu_control:on_change(callback) end
 
 ---control:on_submit(callback: function(text: string)) -> subscription
----Reference: api/menu.md:642
+---Reference: api/menu.md:645
 ---@param callback fun(text: string)
 ---@return Dylanhook.subscription
 function _dh_menu_control:on_submit(callback) end
 
 ---control:override(value: boolean | number | boolean[] | color | string) -> nil
----Reference: api/menu.md:510
+---Reference: api/menu.md:513
 ---@param value boolean|number|(boolean)[]|Dylanhook.color|string
 ---@return nil
 function _dh_menu_control:override(value) end
 
 ---control:set_binds(bindings: setting_bind[]) -> nil
----Reference: api/menu.md:549
+---Reference: api/menu.md:552
 ---@param bindings (Dylanhook.setting_bind)[]
 ---@return nil
 function _dh_menu_control:set_binds(bindings) end
 
 ---control:set_default_binds(bindings: setting_bind[]) -> nil
----Reference: api/menu.md:583
+---Reference: api/menu.md:586
 ---@param bindings (Dylanhook.setting_bind)[]
 ---@return nil
 function _dh_menu_control:set_default_binds(bindings) end
 
 ---control:set_format(format: string)
----Reference: api/menu.md:684
+---Reference: api/menu.md:687
 ---@param format string
 function _dh_menu_control:set_format(format) end
 
 ---control:set_options(options: string[], selection: integer | boolean[] | nil = nil, default: integer | boolean[] | nil = nil)
----Reference: api/menu.md:709
+---Reference: api/menu.md:712
 ---@param options (string)[]
 ---@param selection? integer|(boolean)[]|nil
 ---@param default? integer|(boolean)[]|nil
 function _dh_menu_control:set_options(options, selection, default) end
 
 ---control:set_placeholder(text: string)
----Reference: api/menu.md:671
+---Reference: api/menu.md:674
 ---@param text string
 function _dh_menu_control:set_placeholder(text) end
 
 ---checkbox:with_color(default: color, stable_id: string? = nil) -> control
----Reference: api/menu.md:369
+---Reference: api/menu.md:372
 ---@param default Dylanhook.color
 ---@param stable_id? string|nil
 ---@return Dylanhook.menu_control
@@ -1491,14 +1491,14 @@ function esp.add_text(id, options) end
 function esp.chams(id, options) end
 
 ---esp.glow(id: string, options: table) -> subscription
----Reference: api/esp.md:225
+---Reference: api/esp.md:232
 ---@param id string
 ---@param options table
 ---@return Dylanhook.subscription
 function esp.glow(id, options) end
 
 ---esp.hide_model(value: entity, hidden: boolean) -> boolean
----Reference: api/esp.md:248
+---Reference: api/esp.md:255
 ---@param value Dylanhook.entity
 ---@param hidden boolean
 ---@return boolean
@@ -1869,7 +1869,7 @@ function math.round(value, decimals) end
 function memory.find_pattern(module, pattern) end
 
 ---memory.hook(target: cdata, returns: string, arguments: string[], callback: function(...: any)) -> function_hook
----Reference: api/memory.md:315
+---Reference: api/memory.md:317
 ---@param target ffi.cdata*
 ---@param returns string
 ---@param arguments (string)[]
@@ -1878,14 +1878,14 @@ function memory.find_pattern(module, pattern) end
 function memory.hook(target, returns, arguments, callback) end
 
 ---memory.interface(module: string, name: string) -> cdata | nil
----Reference: api/memory.md:292
+---Reference: api/memory.md:293
 ---@param module string
 ---@param name string
 ---@return ffi.cdata*|nil
 function memory.interface(module, name) end
 
 ---menu.accent_color() -> color | nil
----Reference: api/menu.md:119
+---Reference: api/menu.md:122
 ---@return Dylanhook.color|nil
 function menu.accent_color() end
 
@@ -1895,7 +1895,7 @@ function menu.accent_color() end
 function menu.active_binds() end
 
 ---menu.alpha() -> number | nil
----Reference: api/menu.md:129
+---Reference: api/menu.md:132
 ---@return number|nil
 function menu.alpha() end
 
@@ -1906,17 +1906,17 @@ function menu.alpha() end
 function menu.find(path) end
 
 ---menu.get_pos() -> vec2 | nil
----Reference: api/menu.md:101
+---Reference: api/menu.md:104
 ---@return Dylanhook.vec2|nil
 function menu.get_pos() end
 
 ---menu.get_size() -> vec2 | nil
----Reference: api/menu.md:110
+---Reference: api/menu.md:113
 ---@return Dylanhook.vec2|nil
 function menu.get_size() end
 
 ---menu.is_open() -> boolean | nil
----Reference: api/menu.md:92
+---Reference: api/menu.md:95
 ---@return boolean|nil
 function menu.is_open() end
 
@@ -1929,7 +1929,7 @@ function menu.is_open() end
 function menu.settings(prefix, cursor) end
 
 ---menu.theme() -> menu_theme | nil
----Reference: api/menu.md:139
+---Reference: api/menu.md:142
 ---@return Dylanhook.menu_theme|nil
 function menu.theme() end
 

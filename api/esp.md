@@ -1,7 +1,7 @@
 # Native ESP contributions
 
 Add flags, text, bars or custom measured items to the native player ESP layout. Native names, avatars, health,
-ammo, distance, weapon icons, equipment and flags keep their normal spacing around script
+ammo, distance, weapons, equipment and flags keep their normal spacing around script
 items. [`esp.chams`](#espchams) and [`esp.glow`](#espglow) decide a player's model
 material and outline. [`esp.hide_model`](#esphide_model) hides any entity's model.
 
@@ -193,13 +193,20 @@ what an earlier script's `esp.chams` returned:
 | --- | --- |
 | `nil` | The normal model. Nothing is drawn over it. |
 | `"hidden"` | The model is not drawn at all. |
-| table | `visible` and `occluded` are each a color to draw that pass, or `false` to skip it. `visible_style` and `occluded_style` are each that pass's material, `"shaded"` or `"flat"`. |
+| table | `visible` and `occluded` are each a color to draw that pass, or `false` to skip it. `visible_style` and `occluded_style` are each that pass's material: `"shaded"`, `"flat"`, `"wireframe"`, `"dust"`, `"horizon"`, `"clouds"`, `"steam"`, `"cigarette"`, `"chimney"` or `"blocker"`, and `visible_style` may also be `"original"`. |
 
 Return `nil` to keep the current answer, `false` for the normal model,
 `"hidden"` to hide the model, or a table in the same shape. In a returned table
 an omitted pass is not drawn, an omitted pass style is `"shaded"`, and a table
 drawing neither pass means the normal model. The visible pass draws where the
-model can be seen and the occluded pass through walls. A table carrying a
+model can be seen and the occluded pass through walls. A `"wireframe"` pass
+draws only the edges of the model's triangles. A `"dust"`,
+`"horizon"`, `"clouds"`, `"steam"`, `"cigarette"`, `"chimney"` or `"blocker"` pass draws
+nothing until its textures have loaded,
+and nothing for the session if they fail to load. The visible pass then shows
+the normal model. An `"original"` visible pass is the normal model with its
+color multiplied by the pass color: white leaves it unchanged, and the alpha is
+not used. An `occluded_style` of `"original"` is an error. A table carrying a
 single `style` for both passes is an error: name each pass's style.
 
 ```lua

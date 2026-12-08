@@ -266,8 +266,9 @@ signature that has become ambiguous after an update would otherwise point at the
 wrong code without telling you. Lengthen the pattern until it is unique. No match
 returns `nil` with `not_found`; an unloaded module returns `nil` with
 `not_loaded`. A module whose code section cannot be found or read returns
-`section_not_found`, `invalid_image` or `haystack_empty`. A malformed pattern
-raises an error.
+`section_not_found`, `invalid_image` or `haystack_empty`. A module or match
+inside dylanhook's own image returns `nil` with `protected_range`. A malformed
+pattern raises an error.
 
 The module name is 1 to 64 printable ASCII characters with no spaces
 (`0x21..0x7E`), with or without `.dll`.
@@ -302,7 +303,8 @@ characters. Other names raise an error.
 Unknown names and unloaded modules return `nil` with a reason in `why.last()`:
 `name_not_found` or `module_not_loaded`. A module whose interface list cannot be
 walked returns `export_missing`, `export_unreadable`, `prologue_unrecognized`,
-`list_head_unreadable`, `chain_corrupt`, `list_truncated` or `factory_null`.
+`list_head_unreadable`, `chain_corrupt`, `list_truncated` or `factory_null`. An
+interface inside dylanhook's own image returns `nil` with `protected_range`.
 
 ### entity:address
 

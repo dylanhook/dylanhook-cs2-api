@@ -33,8 +33,9 @@ Hiding every row with `.visible` does not remove the Lua tab. Controls cannot be
 menu.active_binds() -> table
 ```
 
-Returns a new `1`-indexed array of the rows selected for the native keybind
-indicator in this render frame. Call it from `on.paint` or
+Returns a new `1`-indexed array of the active binding rows selected in this
+render frame. The native keybind indicator shows the rows whose `governing`
+is `true`. Call it from `on.paint` or
 `on.paint_above_menu`. Other contexts raise an error. It works even when the
 native indicator is hidden and requires no unsafe-script permission.
 
@@ -54,8 +55,10 @@ Reading it does not poll keys or change settings.
 
 `active` does not mean the feature is enabled: a held `"disable"` binding
 turns its feature off. A toggled binding can remain active after releasing
-the key. When no participating per-weapon variant governs, the native panel
-keeps its first active row. That row has `governing == false`.
+the key. When no participating per-weapon variant governs, the array keeps
+its first active row. That row has `governing == false`. The native keybind
+indicator and state indicators leave such a row out, because the weapon in
+hand does not use it.
 
 All consumers share one collection per render frame. Repeated calls return
 independent Lua copies of those rows. Menu edits made after collection appear
