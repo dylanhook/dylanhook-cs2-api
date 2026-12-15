@@ -111,9 +111,10 @@ already running takes the config's settings. One you aren't subscribed to is
 skipped with a console message: loading a config never subscribes you to
 anything. If a script was updated since the config was saved and one of its
 saved settings no longer fits, that script keeps its own settings (or doesn't
-start) and the rest of the config still loads. Scripts from the author's lua
-folder never start, and scripts the config doesn't name keep running as they
-are.
+start) and the rest of the config still loads. Workshop scripts the config
+doesn't name are stopped, as loading your own profile stops them. Scripts from
+the author's lua folder never start, and your own lua folder scripts keep
+running as they are.
 
 A workshop config is never changed in place. With one selected, **save** writes
 your own profile under its name, and you stay subscribed, so the workshop entry

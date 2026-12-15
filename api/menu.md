@@ -241,12 +241,12 @@ Call a constructor on a final destination listed below. Parent tables such as `m
 | `menu.misc.movement` | misc > movement |
 | `menu.misc.other` | misc > other |
 | `menu.misc.settings` | misc > settings |
-| `menu.skins.loadout` | skins > loadout |
-| `menu.skins.options.all` | skins > options, on finish, sticker and charm |
-| `menu.skins.options.finish` | skins > finish options |
-| `menu.skins.options.sticker` | skins > sticker options |
-| `menu.skins.options.charm` | skins > charm options |
-| `menu.skins.options.agent` | skins > agent options, including patch and voice selection |
+| `menu.skins.loadout` | skins > general |
+| `menu.skins.options.all` | skins > skin options, last |
+| `menu.skins.options.finish` | skins > skin options, under the finish rows |
+| `menu.skins.options.sticker` | skins > skin options, for a weapon that takes stickers |
+| `menu.skins.options.charm` | skins > skin options, for a weapon that takes a charm |
+| `menu.skins.options.agent` | skins > agent options |
 | `menu.players.adjustments` | players > adjustments |
 | `menu.lua.a` | lua > `A`, in the left column |
 | `menu.lua.b` | lua > `B`, in the right column |

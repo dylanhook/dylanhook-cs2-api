@@ -54,7 +54,7 @@ A `?` on a type also means it may be `nil`. `integer` means a whole number. Rang
 | Page | Contents |
 | --- | --- |
 | [Console](console.md) | Messages, queued console commands and commands of your own |
-| [Panorama](panorama.md) | JavaScript in the game's HUD, with the result returned to Lua |
+| [Panorama](panorama.md) | JavaScript in the game's HUD and main menu, with the result returned to Lua |
 | [Script runtime](script.md) | Execution limits, measurements and self reload/unload |
 | [Client identity](client.md) | The current public account name |
 | [Configs](config.md) | Saved profiles, queued operations and declared script values |

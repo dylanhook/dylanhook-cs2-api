@@ -2043,12 +2043,13 @@ function on.shot_settled(callback) end
 ---@return Dylanhook.subscription
 function on.unload(callback) end
 
----panorama.run(source: string, panel_id: string = "") -> any
+---panorama.run(source: string, panel_id: string = "", tree: string = "hud") -> any
 ---Reference: api/panorama.md:10
 ---@param source string
 ---@param panel_id? string
+---@param tree? string
 ---@return any
-function panorama.run(source, panel_id) end
+function panorama.run(source, panel_id, tree) end
 
 ---player.armor(pawn: entity) -> integer | nil
 ---Reference: api/entity.md:411

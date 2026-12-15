@@ -123,10 +123,10 @@ user is subscribed to: each one starts, or takes the config's settings if it is
 already running, with the keybinds the config saved for its controls, and never
 with more permissions than the calling script holds. A script whose saved
 settings no longer fit its current version is left out, and the rest of the
-config still applies. Scripts from a lua folder never start, no script stops,
-and every running script the config doesn't name keeps its own settings and
-keybinds. Only loading a config saved on this
-machine replaces the running scripts. Malformed input produces a failed result
+config still applies. Every running workshop script the config doesn't name
+stops. Scripts from a lua folder never start or stop, and keep their own
+settings and keybinds. Only loading a config saved on this machine replaces
+the lua folder scripts. Malformed input produces a failed result
 without partially applying settings.
 Requires **allow unsafe scripts**; without it the call raises an error.
 
