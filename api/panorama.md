@@ -40,10 +40,10 @@ The result travels as JSON and comes back as the value
 [`json.decode`](std.md#jsondecode) would give: strings, numbers, booleans,
 arrays and objects. `null`, `undefined` and no `return` give `nil`. A `null`
 inside an array or object is `json.null`. Functions and other values JSON
-cannot represent are dropped from objects, as `JSON.stringify` drops them. The
-JSON limits apply to the result: 1 MiB, 4,096 values and 32 levels.
+cannot represent are dropped from objects, as `JSON.stringify` drops them.
+The JSON limits of the script's mode apply to the result.
 
-`source` is 1 byte to 1 MiB with no NUL byte. `panel_id` is at most 127
+`source` is 1 byte to 8 MiB with no NUL byte. `panel_id` is at most 127
 printable ASCII bytes with no spaces (`0x21..0x7E`) and matches a panel id exactly, as
 `FindChildTraverse` does, anywhere in the chosen tree. Any other `tree` raises
 an error. A new function is compiled for every call.

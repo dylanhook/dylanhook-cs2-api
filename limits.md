@@ -12,12 +12,12 @@ API pages describe how a limit is reported.
 | Scripts in the manager | 1,024 `.lua` files listed from the scripts folder |
 | Loaded scripts | 64 at once. Loading another while 64 are loaded is refused until one is unloaded. |
 | Successful loads and reloads | No cumulative session limit |
-| Lua memory | 16 MiB in standard mode. Not enforced in unsafe mode |
-| `loadstring` source | 256 KiB of text |
+| Lua memory | 64 MiB in standard mode. Not enforced in unsafe mode |
+| `loadstring` source | 4 MiB of text, 16 MiB in unsafe mode |
 | `loadstring` chunk name | 1-96 bytes without NUL |
 | Local module name | 1-64 lowercase identifier bytes, no path or extension |
-| Local module source | 256 KiB per file, 1 MiB total per load |
-| Uncached module loads | 32 attempts per load, including failures |
+| Local module source | 4 MiB per file, 16 MiB total per load |
+| Uncached module loads | 256 attempts per load, including failures |
 | Nested callbacks | 8 active invocations per script. A deeper callback is skipped for that dispatch. |
 
 Reloads are not limited by a session-wide counter.
@@ -70,9 +70,9 @@ precompiled bytecode is not supported.
 
 | Work | Instruction allowance | Elapsed-time warning |
 | --- | ---: | ---: |
-| Source setup | 4,194,304 | 50 ms |
-| `paint`, `paint_above_menu`, `unload` | 262,144 per dispatch | 2 ms per callback |
-| Other callbacks | 262,144 per dispatch | 1 ms per callback |
+| Source setup | 16,777,216 | 50 ms |
+| `paint`, `paint_above_menu`, `unload` | 1,048,576 per dispatch | 2 ms per callback |
+| Other callbacks | 1,048,576 per dispatch | 1 ms per callback |
 
 A dispatch runs every callback the script registered for one event. They share
 one instruction and native-work allowance in registration order. Splitting work
@@ -83,8 +83,9 @@ Exceeding the instruction allowance rejects a load or disables the callback. An 
 
 Some limits stop one invocation without disabling its callback: an exhausted native-work allowance, and an instruction allowance that a shared pass had already partly spent. The callback runs again on its next event. Command changes staged by a stopped invocation are discarded.
 
-Unsafe mode does not enforce the VM instruction or Lua memory limits above.
-Allocation can still fail, and API-specific resource limits still apply.
+Unsafe mode does not enforce the VM instruction or Lua memory limits above. It
+also lifts the asset read, texture, JSON and `loadstring` limits below that name
+an unsafe value. Allocation can still fail, and other API limits still apply.
 
 [ESP value callbacks](api/esp.md) share one native-work and instruction allowance
 per script for the ESP frame, and a script's due timers share one per frame.
@@ -92,7 +93,7 @@ Ordinary paint has its own allowance.
 
 ## Native calls
 
-Standard mode permits **256 units per dispatch**, shared by every callback of
+Standard mode permits **1,024 units per dispatch**, shared by every callback of
 that event, and **4,096 during setup**.
 Unsafe mode keeps the same values for measurement but does not stop the callback
 when they are crossed. Not every API call has a native-work charge. Resource and
@@ -113,6 +114,7 @@ argument limits still apply in both modes.
 | `render.transform` | 2 + floor(transformed vertices / 256) |
 | `render.opacity` | 2 + floor(submitted vertices / 256) |
 | `render.layer` | 1 |
+| `render.blend` | 2 |
 | `render.gradient_corners` | 1 + floor(prepared vertices / 256) |
 | `trace.bullet`, `trace.surface_probe`, `trace.smoke`, `trace.smoke_density` | 32 |
 | `schema.field`, during setup | 32 |
@@ -162,7 +164,7 @@ argument limits still apply in both modes.
 | WebSocket connection | 8. Connection setup is asynchronous. |
 | WebSocket send / received message | 1 + floor(message bytes / 4096). Pending receives, status and close have no native-work charge. |
 
-In standard mode, two JSON operations use a callback's full allowance. A JSON
+In standard mode, eight JSON operations use a callback's full allowance. A JSON
 encode followed by a small file write uses 193 units. Standard setup can resolve at
 most 128 schema fields if the full setup allowance is spent on those calls.
 Shared schema limits still apply in unsafe mode.
@@ -187,15 +189,15 @@ measurements. FFI calls are outside these execution limits. See
 | Game-action queue | 128 pending `console.exec` commands, cvar writes and trace requests across all scripts |
 | `why.last()` reason | 511 bytes |
 | Date formatting | 128 format bytes, 512 output bytes |
-| JSON | 1 MiB input/output, 4,096 values, 32 nesting levels |
-| Panorama | 1 MiB source; the result follows the JSON limits |
+| JSON | 8 MiB input/output, 65,536 values, 32 nesting levels. Unsafe mode: no byte or value limit |
+| Panorama | 8 MiB source and result; the result follows the JSON limits |
 | Saved data | 8 MiB per file, 64 files and 8 MiB total per script |
-| Asset read | 4 MiB per file |
-| Image dimensions | 2,048 pixels per dimension, one frame |
-| Raw RGBA dimensions | 2,048 pixels per dimension |
-| Live textures | 16 textures and 32 MiB of retained CPU pixel-buffer storage |
-| Custom fonts | Eight per script. See [font sizes](api/render.md#renderload_font). |
-| Bundled font file | 4 MiB, shares the custom-font count |
+| Asset read | 16 MiB per file. No limit in unsafe mode |
+| Image dimensions | 4,096 pixels per dimension, 16,384 in unsafe mode, one frame |
+| Raw RGBA dimensions | 4,096 pixels per dimension, 16,384 in unsafe mode |
+| Live textures | 64 textures and 128 MiB of retained CPU pixel storage. Unsafe mode: 65,536 handles, no byte limit |
+| Custom fonts | 32 per script. See [font sizes](api/render.md#renderload_font). |
+| Bundled font file | 32 MiB, shares the custom-font count |
 | Text layout | 4,096 text bytes per layout, shares the renderer's text caches |
 | Clipboard text | 1 MiB per operation, needs **allow unsafe scripts** or a workshop script's `clipboard` permission |
 | HTTP body | 1 MiB request, up to 8 MiB buffered response. Streaming retains one 64 KiB chunk and uses the requested total limit. |
@@ -203,9 +205,9 @@ measurements. FFI calls are outside these execution limits. See
 | HTTP and WebSocket timeout | 1 through 120,000 ms |
 | HTTP headers | 64 KiB, up to 64 request headers and 256 response headers |
 | WebSocket messages | Per socket: 16 queued sends totaling 1 MiB, one received message of up to 8 MiB. Close reason: 123 UTF-8 bytes. |
-| Local sound files | 4 MiB each, PCM16 mono/stereo, up to 10 seconds |
-| Loaded sound clips | 16 clips and 8 MiB of decoded samples per script |
-| Playing local sounds | Four voices shared by all scripts and built-in local audio |
+| Local sound files | 32 MiB each, PCM16 mono/stereo, up to 120 seconds |
+| Loaded sound clips | 64 clips and 128 MiB of decoded samples per script |
+| Playing local sounds | 16 voices shared by all scripts and built-in local audio |
 
 Console messages, screen notifications and chat lines share the callback output allowance.
 Unused time cannot accumulate past the burst capacity. Output throttling returns

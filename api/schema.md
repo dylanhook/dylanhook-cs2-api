@@ -247,7 +247,7 @@ a direct integer costs one, a two-field path to an integer costs two, and a
 two-field path to a numeric array costs 18.
 
 Reads use the current callback's [native-work allowance](../limits.md#native-calls).
-Standard mode enforces 256 units per callback and 4,096 during setup. Resolving a
+Standard mode enforces 1,024 units per callback and 4,096 during setup. Resolving a
 declaration costs 32 units during setup. Exhausting an enforced
 allowance raises an error. Unsafe mode keeps the same counters as advisory
 measurements.

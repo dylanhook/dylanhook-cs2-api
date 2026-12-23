@@ -795,7 +795,9 @@ down, the player goes back to that agent, or to the player's own model.
 
 One request stands at a time. A request from another script replaces this one.
 Reload and unload take this script's request down. A model that does not load
-stays refused until a new request is made.
+stays refused until a new request is made. A model that names a material that
+is not installed is refused before it loads, because the game would crash drawing
+it.
 
 Requests require a render-side callback, such as paint, a timer, a menu callback
 or unload. Each call charges eight native-work units. A malformed path raises an
@@ -851,4 +853,6 @@ Each call charges eight native-work units.
 | `the model is not installed, or did not load` | The game found nothing loadable at `path`. |
 | `the model load was refused (<cause>)` | The load stopped before reaching the file. |
 | `the model swap was refused` | The model could not be set on the player. |
+| `the model names a material that is not installed` | The model uses a material no game folder or package holds. |
+| `the model's material list did not read` | The model's file is damaged, or a material could not be looked up. |
 | `the agent model swap is unavailable this session` | The agent changer did not start after a game update. |

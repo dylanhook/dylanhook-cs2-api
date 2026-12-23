@@ -527,12 +527,12 @@ function _dh_entity:set_schema(path, new_value) end
 local _dh_font = {}
 
 ---font:metrics() -> font_metrics | nil
----Reference: api/render.md:570
+---Reference: api/render.md:587
 ---@return Dylanhook.font_metrics|nil
 function _dh_font:metrics() end
 
 ---font:release()
----Reference: api/render.md:560
+---Reference: api/render.md:577
 function _dh_font:release() end
 
 ---@class Dylanhook.function_hook
@@ -584,16 +584,16 @@ function _dh_game_event:get_uint64(field) end
 local _dh_image_request = {}
 
 ---request:cancel()
----Reference: api/render.md:769
+---Reference: api/render.md:785
 function _dh_image_request:cancel() end
 
 ---request:status() -> string
----Reference: api/render.md:742
+---Reference: api/render.md:758
 ---@return string
 function _dh_image_request:status() end
 
 ---request:take() -> texture | false | nil
----Reference: api/render.md:753
+---Reference: api/render.md:769
 ---@return Dylanhook.texture|false|nil
 function _dh_image_request:take() end
 
@@ -818,7 +818,7 @@ function _dh_native_setting:show_drawing() end
 local _dh_path = {}
 
 ---path:bounds() -> left: number, top: number, width: number, height: number
----Reference: api/render.md:291
+---Reference: api/render.md:308
 ---@return number
 ---@return number
 ---@return number
@@ -826,14 +826,14 @@ local _dh_path = {}
 function _dh_path:bounds() end
 
 ---path:draw(x: number, y: number, tint: color)
----Reference: api/render.md:280
+---Reference: api/render.md:297
 ---@param x number
 ---@param y number
 ---@param tint Dylanhook.color
 function _dh_path:draw(x, y, tint) end
 
 ---path:release()
----Reference: api/render.md:301
+---Reference: api/render.md:318
 function _dh_path:release() end
 
 ---@class Dylanhook.player_preferences
@@ -911,7 +911,7 @@ function _dh_subscription:remove() end
 local _dh_text_layout = {}
 
 ---layout:draw(x: number, y: number, tint: color) -> true | nil
----Reference: api/render.md:504
+---Reference: api/render.md:521
 ---@param x number
 ---@param y number
 ---@param tint Dylanhook.color
@@ -919,16 +919,16 @@ local _dh_text_layout = {}
 function _dh_text_layout:draw(x, y, tint) end
 
 ---layout:metrics() -> text_metrics | nil
----Reference: api/render.md:519
+---Reference: api/render.md:536
 ---@return Dylanhook.text_metrics|nil
 function _dh_text_layout:metrics() end
 
 ---layout:release()
----Reference: api/render.md:542
+---Reference: api/render.md:559
 function _dh_text_layout:release() end
 
 ---layout:size() -> (width: number, height: number) | nil
----Reference: api/render.md:490
+---Reference: api/render.md:507
 ---@return number|nil
 ---@return number|nil
 function _dh_text_layout:size() end
@@ -937,17 +937,17 @@ function _dh_text_layout:size() end
 local _dh_texture = {}
 
 ---texture:release()
----Reference: api/render.md:824
+---Reference: api/render.md:840
 function _dh_texture:release() end
 
 ---texture:size() -> (width: integer, height: integer) | nil
----Reference: api/render.md:779
+---Reference: api/render.md:795
 ---@return integer|nil
 ---@return integer|nil
 function _dh_texture:size() end
 
 ---texture:write(x: integer, y: integer, width: integer, height: integer, bytes: string) -> true | nil
----Reference: api/render.md:787
+---Reference: api/render.md:803
 ---@param x integer
 ---@param y integer
 ---@param width integer
@@ -1224,7 +1224,7 @@ websocket = {}
 why = {}
 
 ---assets.exists(name: string | number) -> boolean | nil
----Reference: api/resources.md:91
+---Reference: api/resources.md:92
 ---@param name string|number
 ---@return boolean|nil
 function assets.exists(name) end
@@ -1505,24 +1505,24 @@ function esp.glow(id, options) end
 function esp.hide_model(value, hidden) end
 
 ---fs.exists(name: string | number) -> boolean | nil
----Reference: api/resources.md:167
+---Reference: api/resources.md:168
 ---@param name string|number
 ---@return boolean|nil
 function fs.exists(name) end
 
 ---fs.list() -> string[] | nil
----Reference: api/resources.md:123
+---Reference: api/resources.md:124
 ---@return (string)[]|nil
 function fs.list() end
 
 ---fs.read(name: string | number) -> string | nil
----Reference: api/resources.md:99
+---Reference: api/resources.md:100
 ---@param name string|number
 ---@return string|nil
 function fs.read(name) end
 
 ---fs.read(name: string | number, offset: integer | string, length: integer | string) -> string | nil
----Reference: api/resources.md:100
+---Reference: api/resources.md:101
 ---@param name string|number
 ---@param offset integer|string
 ---@param length integer|string
@@ -1530,13 +1530,13 @@ function fs.read(name) end
 function fs.read(name, offset, length) end
 
 ---fs.remove(name: string | number) -> true | nil
----Reference: api/resources.md:175
+---Reference: api/resources.md:176
 ---@param name string|number
 ---@return true|nil
 function fs.remove(name) end
 
 ---fs.write(name: string | number, data: string | number) -> true | nil
----Reference: api/resources.md:146
+---Reference: api/resources.md:147
 ---@param name string|number
 ---@param data string|number
 ---@return true|nil
@@ -2142,7 +2142,7 @@ function player.is_local(value) end
 function player.is_scoped(pawn) end
 
 ---player.model_status() -> table | nil
----Reference: api/entity.md:828
+---Reference: api/entity.md:830
 ---@return table|nil
 function player.model_status() end
 
@@ -2238,7 +2238,7 @@ function player.weapon_info(pawn) end
 function print(...) end
 
 ---render.arc(radius: number, start_degrees: number, sweep_degrees: number, options: path_options? = nil) -> path
----Reference: api/render.md:262
+---Reference: api/render.md:279
 ---@param radius number
 ---@param start_degrees number
 ---@param sweep_degrees number
@@ -2246,8 +2246,14 @@ function print(...) end
 ---@return Dylanhook.path
 function render.arc(radius, start_degrees, sweep_degrees, options) end
 
+---render.blend(mode: string, callback: function())
+---Reference: api/render.md:196
+---@param mode string
+---@param callback fun()
+function render.blend(mode, callback) end
+
 ---render.camera() -> table | nil
----Reference: api/render.md:969
+---Reference: api/render.md:985
 ---@return table|nil
 function render.camera() end
 
@@ -2280,18 +2286,18 @@ function render.circle_outline(x, y, radius, tint, thickness, segments) end
 function render.clip(x, y, width, height, callback) end
 
 ---render.device_size() -> width: integer, height: integer
----Reference: api/render.md:943
+---Reference: api/render.md:959
 ---@return integer
 ---@return integer
 function render.device_size() end
 
 ---render.dpi_scale() -> number
----Reference: api/render.md:951
+---Reference: api/render.md:967
 ---@return number
 function render.dpi_scale() end
 
 ---render.draw_game_icon(name: string, x: number, y: number, height: number, tint: color, source: string = "equipment_svg") -> number | false | nil
----Reference: api/render.md:648
+---Reference: api/render.md:664
 ---@param name string
 ---@param x number
 ---@param y number
@@ -2302,20 +2308,20 @@ function render.dpi_scale() end
 function render.draw_game_icon(name, x, y, height, tint, source) end
 
 ---render.font(name: string) -> font | nil
----Reference: api/render.md:348
+---Reference: api/render.md:365
 ---@param name string
 ---@return Dylanhook.font|nil
 function render.font(name) end
 
 ---render.game_icon(name: string, source: string = "equipment_svg") -> image_request | nil
----Reference: api/render.md:622
+---Reference: api/render.md:638
 ---@param name string
 ---@param source? string
 ---@return Dylanhook.image_request|nil
 function render.game_icon(name, source) end
 
 ---render.game_resource(name: string) -> image_request | nil
----Reference: api/render.md:682
+---Reference: api/render.md:698
 ---@param name string
 ---@return Dylanhook.image_request|nil
 function render.game_resource(name) end
@@ -2343,7 +2349,7 @@ function render.gradient(x, y, width, height, top, bottom) end
 function render.gradient_corners(x, y, width, height, top_left, top_right, bottom_left, bottom_right) end
 
 ---render.image(texture: texture, x: number, y: number, width: number, height: number, tint: color? = nil) -> true | nil
----Reference: api/render.md:906
+---Reference: api/render.md:922
 ---@param texture Dylanhook.texture
 ---@param x number
 ---@param y number
@@ -2354,7 +2360,7 @@ function render.gradient_corners(x, y, width, height, top_left, top_right, botto
 function render.image(texture, x, y, width, height, tint) end
 
 ---render.image(texture: texture, x: number, y: number, width: number, height: number, tint: color?, source_x: number, source_y: number, source_width: number, source_height: number) -> true | nil
----Reference: api/render.md:907
+---Reference: api/render.md:923
 ---@param texture Dylanhook.texture
 ---@param x number
 ---@param y number
@@ -2374,7 +2380,7 @@ function render.image(texture, x, y, width, height, tint, source_x, source_y, so
 function render.layer(callback) end
 
 ---render.layout_text(text: string, font: font, width: number, options: text_layout_options? = nil) -> text_layout
----Reference: api/render.md:448
+---Reference: api/render.md:465
 ---@param text string
 ---@param font Dylanhook.font
 ---@param width number
@@ -2393,7 +2399,7 @@ function render.layout_text(text, font, width, options) end
 function render.line(x1, y1, x2, y2, tint, thickness) end
 
 ---render.load_font(family: string, size: number, weight: string | integer = "normal", options: font_options? = nil) -> font | nil
----Reference: api/render.md:372
+---Reference: api/render.md:389
 ---@param family string
 ---@param size number
 ---@param weight? string|integer
@@ -2402,7 +2408,7 @@ function render.line(x1, y1, x2, y2, tint, thickness) end
 function render.load_font(family, size, weight, options) end
 
 ---render.load_font_file(name: string, size: number, weight: string | integer = "normal", options: font_options? = nil) -> font | nil
----Reference: api/render.md:428
+---Reference: api/render.md:445
 ---@param name string
 ---@param size number
 ---@param weight? string|integer
@@ -2411,14 +2417,14 @@ function render.load_font(family, size, weight, options) end
 function render.load_font_file(name, size, weight, options) end
 
 ---render.load_image(bytes: string, format: string) -> texture | nil
----Reference: api/render.md:588
+---Reference: api/render.md:605
 ---@param bytes string
 ---@param format string
 ---@return Dylanhook.texture|nil
 function render.load_image(bytes, format) end
 
 ---render.load_rgba(bytes: string, width: integer, height: integer) -> texture | nil
----Reference: api/render.md:834
+---Reference: api/render.md:850
 ---@param bytes string
 ---@param width integer
 ---@param height integer
@@ -2426,7 +2432,7 @@ function render.load_image(bytes, format) end
 function render.load_rgba(bytes, width, height) end
 
 ---render.measure_game_icon(name: string, height: number, source: string = "equipment_svg") -> number | false | nil
----Reference: api/render.md:671
+---Reference: api/render.md:687
 ---@param name string
 ---@param height number
 ---@param source? string
@@ -2434,7 +2440,7 @@ function render.load_rgba(bytes, width, height) end
 function render.measure_game_icon(name, height, source) end
 
 ---render.measure_text(text: string, font: font? = nil) -> (width: number, line_height: number) | nil
----Reference: api/render.md:322
+---Reference: api/render.md:339
 ---@param text string
 ---@param font? Dylanhook.font|nil
 ---@return number|nil
@@ -2448,28 +2454,28 @@ function render.measure_text(text, font) end
 function render.opacity(amount, callback) end
 
 ---render.path(commands: path_command[], options: path_options? = nil) -> path
----Reference: api/render.md:200
+---Reference: api/render.md:217
 ---@param commands (Dylanhook.path_command)[]
 ---@param options? Dylanhook.path_options|nil
 ---@return Dylanhook.path
 function render.path(commands, options) end
 
 ---render.polygon(points: vec2[], options: path_options? = nil) -> path
----Reference: api/render.md:260
+---Reference: api/render.md:277
 ---@param points (Dylanhook.vec2)[]
 ---@param options? Dylanhook.path_options|nil
 ---@return Dylanhook.path
 function render.polygon(points, options) end
 
 ---render.polyline(points: vec2[], options: path_options? = nil) -> path
----Reference: api/render.md:261
+---Reference: api/render.md:278
 ---@param points (Dylanhook.vec2)[]
 ---@param options? Dylanhook.path_options|nil
 ---@return Dylanhook.path
 function render.polyline(points, options) end
 
 ---render.prepare_image(bytes: string, format: string) -> image_request | nil
----Reference: api/render.md:702
+---Reference: api/render.md:718
 ---@param bytes string
 ---@param format string
 ---@return Dylanhook.image_request|nil
@@ -2495,7 +2501,7 @@ function render.rect(x, y, width, height, tint) end
 function render.rect_outline(x, y, width, height, tint, thickness) end
 
 ---render.rounded_outline(width: number, height: number, radius: number, options: path_options? = nil) -> path
----Reference: api/render.md:263
+---Reference: api/render.md:280
 ---@param width number
 ---@param height number
 ---@param radius number
@@ -2527,13 +2533,13 @@ function render.rounded_rect(x, y, width, height, radius, tint, corner_segments)
 function render.rounded_rect_outline(x, y, width, height, radius, tint, thickness, corner_segments) end
 
 ---render.screen_size() -> width: integer, height: integer
----Reference: api/render.md:935
+---Reference: api/render.md:951
 ---@return integer
 ---@return integer
 function render.screen_size() end
 
 ---render.text(x: number, y: number, text: string, tint: color, font: font? = nil)
----Reference: api/render.md:310
+---Reference: api/render.md:327
 ---@param x number
 ---@param y number
 ---@param text string
@@ -2542,7 +2548,7 @@ function render.screen_size() end
 function render.text(x, y, text, tint, font) end
 
 ---render.transform(options: transform_options, callback: function())
----Reference: api/render.md:866
+---Reference: api/render.md:882
 ---@param options Dylanhook.transform_options
 ---@param callback fun()
 function render.transform(options, callback) end
@@ -2561,7 +2567,7 @@ function render.transform(options, callback) end
 function render.triangle(x1, y1, x2, y2, x3, y3, tint, tint2, tint3) end
 
 ---render.world_to_screen(position: vec3) -> vec2 | nil
----Reference: api/render.md:959
+---Reference: api/render.md:975
 ---@param position Dylanhook.vec3
 ---@return Dylanhook.vec2|nil
 function render.world_to_screen(position) end

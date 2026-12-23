@@ -190,6 +190,23 @@ Use separate layers when a later shape must cover earlier text or images.
 The normal batching rules still apply inside each layer. Nested layers work,
 and callback errors close the layer before propagating. Costs one native work unit.
 
+## render.blend
+
+```text
+render.blend(mode: string, callback: function())
+```
+
+Runs a function with its shapes, text and images blended by `mode`. `"normal"`
+draws over what is underneath by alpha, as all drawing does by default. `"add"`
+adds each color, weighted by its alpha, to what is underneath: overlaps brighten
+and nothing is darkened. Any other mode raises an error.
+
+Nested scopes use the innermost mode. The previous mode is restored even when
+the callback raises an error. The error then reaches the caller. As with
+`render.layer`, drawing from the callback is placed after earlier drawing and
+before later drawing. Clips, opacity and transforms apply as usual. Each call
+costs `2` [native work units](../limits.md#native-calls).
+
 ## Retained paths
 
 Prepare a path once, then draw it with different positions or colors. Creation
@@ -395,7 +412,7 @@ end)
 | `family` | An installed family name, up to 384 UTF-8 bytes and 127 UTF-16 code units. |
 | `size` | A positive finite number up to `512 / 6` authored pixels (about 85.33), sized to remain within the font renderer's limit at every supported DPI. |
 | `weight` | A weight name -- `"thin"`, `"extra_light"`, `"light"`, `"normal"`, `"medium"`, `"semi_bold"`, `"bold"`, `"extra_bold"` or `"black"` (100 through 900) -- or a whole number from 1 to 999 on the same scale. Omitting it or passing `nil` selects normal. The family's nearest face is used, with bold synthesized where the family has none. |
-| Live custom fonts | Eight per script. Built-in font handles do not use these slots. |
+| Live custom fonts | 32 per script. Built-in font handles do not use these slots. |
 | Each load attempt | 128 native work units. |
 
 A missing family returns `nil`. Another family is not silently selected for it. Windows may use other installed fonts for characters the chosen family lacks. Font files cannot be loaded through this function.
@@ -432,8 +449,8 @@ Loads a bundled TTF or OTF from the script's asset folder. Pass a leaf filename,
 such as `heading.ttf`, using the same naming rules as [assets.read](resources.md#filenames).
 Ship a font you have permission to distribute beside your other script assets.
 
-Call while loading or in a render-side callback. Size, weight and the eight-font allowance are shared with
-`render.load_font`. Files are limited to 4 MiB and must contain one supported
+Call while loading or in a render-side callback. Size, weight and the 32-font allowance are shared with
+`render.load_font`. Files are limited to 32 MiB and must contain one supported
 font family. Files containing several families are refused. Each attempt costs 128 native work
 units. A missing, invalid or unsupported file returns `nil` and records `why.last()`.
 
@@ -598,21 +615,20 @@ call returns. Use [assets.read](resources.md#assetsread) to read a packaged imag
 
 | Resource | Limit |
 | --- | --- |
-| Encoded input | 4 MiB per image. |
-| Width and height | 1-2048 image pixels each. |
+| Encoded input | 16 MiB per image. 4 GiB in unsafe mode. |
+| Width and height | 1-4096 image pixels each. 1-16384 in unsafe mode. |
 | Frames | One per image. |
-| Decoded image | Up to 16 MiB, at four bytes per pixel. |
-| Live textures | 16 per script. |
-| Retained CPU pixel-buffer storage | 32 MiB total per script. |
+| Decoded image | Up to 64 MiB, at four bytes per pixel. 1 GiB in unsafe mode. |
+| Live textures | 64 per script. 65,536 in unsafe mode. |
+| Retained CPU pixel storage | 128 MiB total per script. No limit in unsafe mode. |
 | Each decode | 128 [native work units](../limits.md#native-calls). |
 
 Empty data and animated images are refused. The texture belongs to the loaded
 script. The original byte string need not be retained. Cache the handle and
 reuse it when drawing.
 
-The pixel allowance covers retained CPU pixel-buffer storage, which can exceed
-the image's logical byte count. Native decoding can use additional temporary
-memory and is not a wall-time limit.
+The pixel allowance counts four bytes per pixel of every live texture. Native
+decoding can use additional temporary memory and is not a wall-time limit.
 
 Invalid image data or a texture-limit failure returns `nil` and records [why.last()](why.md#whylast). Bad argument types, an unsupported callback context and exhausted work allowances raise an error. Failed decode attempts spend the same work allowance.
 
@@ -692,8 +708,8 @@ Name the image by its path inside the game's image folder, without the compiled
 extension. Use lowercase ASCII letters, digits, underscores, hyphens and dots,
 separated by `/`, with no empty, `.` or `..` segment, in at most 233 bytes. Other
 names raise an error. The image keeps its packaged color and size. A missing
-image produces a `failed` request. One the game does not store as a single
-PNG-backed texture produces an `unavailable` request. Either way the reason is
+image produces a `failed` request. One the game stores as neither a PNG nor
+uncompressed color produces an `unavailable` request. Either way the reason is
 available from `why.last()` after `request:take()`.
 
 ## Image requests
@@ -702,8 +718,8 @@ available from `why.last()` after `request:take()`.
 render.prepare_image(bytes: string, format: string) -> image_request | nil
 ```
 
-Prepares an image asynchronously. Arguments and image limits match
-`render.load_image`. Available while loading and in active callbacks except
+Prepares an image asynchronously. Arguments match `render.load_image`. Images
+are limited to 4 MiB encoded and 1-2048 pixels per side in both modes. Available while loading and in active callbacks except
 unload. Loading stages the request; work starts after the script activates. Each request costs
 128 native work units. The request owns a copy of the input bytes.
 
@@ -838,8 +854,8 @@ Creates a texture from tightly packed, row-major RGBA8 bytes while loading or in
 pixel has red, green, blue and alpha bytes in that order. Alpha is straight,
 not premultiplied. The input must contain exactly `width * height * 4` bytes.
 
-Dimensions are 1-2048 pixels. Raw RGBA and decoded images share the same 16 live slots,
-32 MiB retained CPU pixel-buffer allowance and texture methods. The bytes are
+Dimensions are 1-4096 pixels, 1-16384 in unsafe mode. Raw RGBA and decoded images share
+the same live texture slots, retained CPU pixel allowance and texture methods. The bytes are
 copied, so the Lua string need not be retained. Device changes recreate the
 texture from that copy.
 

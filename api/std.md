@@ -44,7 +44,7 @@ An ordinary import error clears the in-progress cache entry, but it does not
 undo earlier Lua assignments or declarations. Let an essential helper failure
 reject the main load rather than continuing with a partially initialized script.
 
-The limits are 32 uncached attempts, 256 KiB per helper and 1 MiB of total helper
+The limits are 256 uncached attempts, 4 MiB per helper and 16 MiB of total helper
 source per load. Failed attempts count too.
 
 Each file-read attempt costs 64 native-work units. A successful read costs
@@ -76,7 +76,7 @@ Command, anti-aim, frame-stage, game-event, view-override, console input,
 console command and function-hook callbacks cannot compile code. A compiled function can be called later, but every API
 it uses must be allowed in the callback that calls it.
 
-`source` is a string of at most 256 KiB. An empty string is valid. The optional
+`source` is a string of at most 4 MiB, or 16 MiB in unsafe mode. An empty string is valid. The optional
 chunk name is a string of 1-96 bytes without NUL, used in errors and tracebacks.
 Omitting it or passing `nil` uses the displayed default. Numbers are not
 accepted in place of either string.
@@ -408,10 +408,10 @@ Assigning Lua `nil` removes a table entry. Assign `json.null` to keep a null obj
 
 | Resource | Limit |
 | --- | --- |
-| JSON input or encoded output | Capped at 1 MiB. |
-| Values | Traversal at 4,096 values. |
+| JSON input or encoded output | Capped at 8 MiB. No limit in unsafe mode. |
+| Values | Traversal at 65,536 values. No limit in unsafe mode. |
 | Arrays and objects | Nesting at 32 levels. |
 
-The value count includes the root, each container, and each contained value. Object keys do not add to that count. A flat array can therefore contain up to 4095 values. Encoding also caps the combined object-key bytes at 1 MiB.
+The value count includes the root, each container, and each contained value. Object keys do not add to that count. A flat array can therefore contain up to 65,535 values. Encoding also caps the combined object-key bytes at 8 MiB.
 
 Bad arguments, invalid data, an unavailable callback context, and exceeded limits raise Lua errors. These functions do not return a failure tuple or update [`why.last()`](why.md#whylast).

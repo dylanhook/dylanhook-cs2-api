@@ -279,7 +279,8 @@ the grade did not resolve. A finish's `rarity` and color are its own grade, not
 the grade it shows on a particular weapon.
 
 For finishes, a nonzero `item_definition` filters by that weapon's real finish
-pairings. Other kinds reject this filter. An unknown kind raises an error.
+pairings, in the weapon's own order, each `name` as that weapon's list shows it.
+Other kinds reject this filter. An unknown kind raises an error.
 Unknown items, unavailable catalog data and invalid cursor ranges return `nil`
 and set `why.last()`:
 

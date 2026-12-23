@@ -29,10 +29,10 @@ end)
 | --- | --- |
 | Format | RIFF/WAVE, uncompressed 16-bit PCM, mono or stereo. |
 | Sample rate | 8,000-192,000 Hz. |
-| Duration | Up to 10 seconds. |
-| File | Up to 4 MiB. Ordinary asset filename rules apply. |
-| Live clips | 16 per script. |
-| Decoded samples | 8 MiB total per script. |
+| Duration | Up to 120 seconds. |
+| File | Up to 32 MiB. Ordinary asset filename rules apply. |
+| Live clips | 64 per script. |
+| Decoded samples | 128 MiB total per script. |
 | Each load attempt | 128 native work units. |
 
 Compressed WAV, floating-point WAV, extensible WAV, MP3 and other formats are not supported. A missing file, malformed audio or an exhausted resource limit returns `nil` and records `why.last()`. Invalid argument types, an unsupported callback context and an exhausted work allowance raise an error.
@@ -57,7 +57,7 @@ Plays the loaded clip once. Available in any active callback, including buttons,
 
 Returns `true` when submitted, or `nil` if the handle is released, audio output is unavailable or every playback voice is busy. Read `why.last()` immediately for the failure. Invalid volume raises an error. Each attempt on a live clip costs 64 native work units.
 
-Four playback voices are shared with the built-in local audio output. A busy output refuses the new clip instead of interrupting another sound or building a queue. Calling from paint plays once per call, so use an event, button or a one-shot condition for notifications.
+Sixteen playback voices are shared with the built-in local audio output. A busy output refuses the new clip instead of interrupting another sound or building a queue. Calling from paint plays once per call, so use an event, button or a one-shot condition for notifications.
 
 Submission does not prove the sound was audible. Device volume, a silent file or a volume of zero can make a successful submission inaudible.
 

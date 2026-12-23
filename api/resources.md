@@ -47,7 +47,7 @@ console command and function-hook callbacks cannot use file functions.
 | Private file | Up to the 8 MiB private-storage budget. |
 | Private storage | 8 MiB total. |
 | Private file count | 64 leaf files. |
-| Asset read | Up to 4 MiB per call. Larger files can be read in ranges. |
+| Asset read | Up to 16 MiB per call. Larger files can be read in ranges. No limit in unsafe mode. |
 | Each file operation | 64 native work units, plus 1 per started 64 KiB read or written. A read is charged for its bytes once they are known. |
 
 Each operation uses the current [native-work allowance](../limits.md). Failed
@@ -67,8 +67,9 @@ Reads the complete file from the script's asset folder. Returns its contents, in
 
 Supply `offset` and `length` to read a range from a larger file. Offsets are
 zero-based. Both values must be nonnegative whole numbers. Values beyond Lua's
-exact numeric range use decimal strings. A range may request up to 4 MiB; a
-longer `length` raises `read length exceeds the per-call byte limit`.
+exact numeric range use decimal strings. A range may request up to 16 MiB, or
+any length in unsafe mode; a longer `length` raises `read length exceeds the
+per-call byte limit`.
 
 The result can be shorter at the end of the file. Reading exactly at EOF returns
 an empty string. An offset past EOF returns `nil` with `file_range_invalid` in
