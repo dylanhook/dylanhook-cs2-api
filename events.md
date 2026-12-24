@@ -109,8 +109,9 @@ on.command_finished(callback: function(cmd: command)) -> subscription
 Runs after Dylanhook's command features. You can read or edit the resulting
 [command](api/cmd.md) here. Movement is committed and the command receives its
 final validation after this callback returns. This does not mean a command was
-sent or a shot fired. [`cmd:move_toward`](api/cmd.md#cmdmove_toward), which
-needs the command's final view angles, is available only here.
+sent or a shot fired. [`cmd:move_toward`](api/cmd.md#cmdmove_toward) and
+[`cmd:walk_to`](api/cmd.md#cmdwalk_to), which need the command's final view
+angles, are available only here.
 
 The same command can be delivered again when the game rebuilds it. The `cmd` object is valid only in the callback that received it, just like `on.setup_command`.
 

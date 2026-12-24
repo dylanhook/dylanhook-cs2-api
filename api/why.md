@@ -45,6 +45,7 @@ A few calls have an answer that is "nothing yet" rather than a failure. Those re
 | `entity.at`, `entity.find_by_class`, `entity.get_all_by_class`, `entity.get_all`, `entity.designer_name`, `value.schema_class` | Paint asked before the next frame captured entities. |
 | `player.pose`, `player.bone_position`, `player.hitbox_position`, `player.hitbox_capsule` | Paint asked before the next frame captured the pose. |
 | `player.records` | Record collection starts on the next command after the first call. |
+| `cmd:walk_to` | The player has not reached the position yet. |
 
 Reads whose value can itself be `false`, such as `schema_field:get` and `value:is_a`, cannot use `false` for "nothing yet". Before their data is captured they return `nil` and record `schema_snapshot_not_requested`.
 

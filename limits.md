@@ -147,7 +147,7 @@ argument limits still apply in both modes.
 | Control `info()`, `binds()`, `set_binds()` and `set_default_binds()` | 16 |
 | `base64.encode`, `base64.decode` | 1 + floor(bytes / 4096) |
 | `hash.sha256` | 16 + floor(bytes / 4096) |
-| `cmd:override_setting`, `cmd:set_target_policy` | 2 |
+| `cmd:override_setting`, `cmd:set_target_policy`, `cmd:walk_to` | 2 |
 | Player preference reads | 1. Writes cost 8. |
 | `http.read` | 1, even when no chunk is ready |
 | `print` | 1 + argument count, with at most 64 arguments |

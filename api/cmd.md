@@ -172,7 +172,10 @@ cmd:set_button(name: string, down: boolean = false) -> no values
 Sets or clears the held-button state for this dispatch. `down` follows Lua
 truthiness. `false`, `nil` or an omitted value clears it. Any other value sets
 it. Existing subtick transitions are not removed, so clearing a held button
-does not guarantee that `button_down` becomes false.
+does not guarantee that `button_down` becomes false. `jump` and `duck` set here
+act on the next command. To change a button inside this one, or to hold or
+release it for the whole tick, use
+[`cmd:set_button_schedule`](#cmdset_button_schedule).
 
 The call returns no success flag. Unavailable held-button data is not reported
 as a write error.
@@ -234,20 +237,28 @@ the server would refuse.
 cmd:set_button_schedule(name: string, down: boolean, changes: table[]) -> no values
 ```
 
-Replaces every timed change of `jump` or `duck` in this command. `down` is the
-button's state at the start of the tick, and `changes` lists its presses and
-releases after that, each a table with `when` and `pressed`, in the shape
-`cmd:action_schedule` returns. Up to 32 changes, each at a later `when` than the
-one before. The button leaves the tick as its last change set it, or as `down`
-with no changes, and the next command starts from that state.
+Replaces every timed change of `attack`, `attack2`, `jump` or `duck` in this
+command. `down` is the button's state at the start of the tick, and `changes`
+lists its presses and releases after that, each a table with `when` and
+`pressed`, in the shape `cmd:action_schedule` returns. Up to 32 changes, each at
+a later `when` than the one before. The button leaves the tick as its last
+change set it, or as `down` with no changes, and the next command starts from
+that state.
 
 `when` is rounded to the nearest `1 / 64` of the tick. Two changes that round to
 the same point, a change that rounds to `1`, and a change that does not change
 the button (a press while it is down) raise an error. Other buttons raise an
-error: time them with [`cmd:subtick_press`](#cmdsubtick_press). Native bhop, air
-duck and the movement assists (jump bug, edge bug, edge jump, long jump and the
-landing assists) leave a button a script scheduled alone for that command: an
-assist that needs it does not act on that command.
+error: time movement with [`cmd:set_move_schedule`](#cmdset_move_schedule).
+
+For `attack` and `attack2`, `down` always takes effect: when the previous
+command left the button the other way, a change at `0` is added, which uses one
+timed record. With no changes, `true` holds the button through the whole tick
+and `false` releases it at the start. For `jump` and `duck` the tick starts from
+the state the previous command left.
+
+Native bhop, air duck and the movement assists (jump bug, edge bug, edge jump,
+long jump and the landing assists) leave `jump` or `duck` alone on a command a
+script scheduled it for: an assist that needs it does not act on that command.
 
 ```lua
 -- tap jump for the middle half of the tick.
@@ -273,8 +284,26 @@ released within 0.2 seconds after that is thrown from the recorded values
 rather than the live ones. Moving on the ground before the release discards
 the record. A timed release inside the jump's own tick is therefore not what
 makes a jump-throw repeatable. Jump on one command and release the throw
-button with [`cmd:set_button`](#cmdset_button) on a later command in that
-window.
+button on a later command in that window.
+
+Use [`cmd:set_button_schedule`](#cmdset_button_schedule) for the throw button:
+`true` with no changes on every command that keeps the pin, `false` with no
+changes on the one that throws. `cmd:set_button` leaves a release the player
+made partway through the tick in place, and that release throws the grenade.
+
+```lua
+-- hold a grenade while mouse 4 is down and throw it on release.
+local last_hold = nil
+on.setup_command(function(cmd)
+    if cmd.number == nil then return end
+    if input.down(key.mouse4) then
+        last_hold = cmd.number
+        cmd:set_button_schedule('attack', true, {})
+    elseif last_hold ~= nil and cmd.number <= last_hold + 1 then
+        cmd:set_button_schedule('attack', false, {})
+    end
+end)
+```
 
 ## cmd:set_move_schedule
 
@@ -466,6 +495,78 @@ on.command_finished(function(cmd)
     local here = player.origin(me)
     if here == nil then return end
     cmd:move_toward(math.deg(math.atan2(-here.y, -here.x)))
+end)
+```
+
+## cmd:walk_to
+
+```text
+cmd:walk_to(position: vec3) -> boolean | nil
+```
+
+Moves the player toward `position` and stops on it. Each call sets one command's
+movement, so call it on every command until it returns `true`: the player is
+standing still within about `0.05` units of the position. `false` means the walk
+is still going. It runs at the weapon's full speed and slows down in time to
+stop, crouched or standing. The command's movement keys are replaced and `speed`
+is released.
+
+Only `x` and `y` are used. It walks in a straight line and does not go around
+walls or avoid ledges, so a blocked walk keeps returning `false`.
+
+Returns `nil` with `why.last()` set, and leaves the command alone, when the
+player is off the ground, on a ladder or swimming (`airborne`), or for
+`start_unavailable`, `speed_unavailable`, `channel_unavailable`,
+`ground_unavailable` or `write_refused` when the command, the weapon or the
+server's movement settings cannot be read or written.
+
+Available only in `on.command_finished`, for the same reason as
+[`cmd:move_toward`](#cmdmove_toward). Other callbacks and an invalid position
+raise an error. Each call costs 2 native work units.
+
+```lua
+-- save a position with mouse 4 and walk back to it with mouse 5.
+local spot = nil
+on.command_finished(function(cmd)
+    local start = cmd.kinematics
+    if start == nil then return end
+    if input.down(key.mouse4) then spot = start.origin end
+    if spot ~= nil and input.down(key.mouse5) then
+        cmd:walk_to(spot)
+    end
+end)
+```
+
+## cmd:strafe_toward
+
+```text
+cmd:strafe_toward(world_yaw: number) -> no values
+```
+
+Air strafes toward a world direction on this command, given as a yaw in degrees.
+Works with the air strafer turned off and with no movement key held. It turns as
+fast as the player's speed allows and uses the strafer's subtick settings; its
+smoothing, avoid collisions and ramp boost do not change the direction. `speed`
+is released. Nothing happens on the ground, on a ladder or while swimming.
+
+Auto peek's return, circle strafe, standalone air stop, pixel surf, the rise bug
+and the movement assists keep the command when they are steering it.
+
+Available only in `on.setup_command`. Other callbacks and a non-finite yaw raise
+an error. Call it on every command it should steer.
+
+```lua
+-- strafe along the direction the player looked in when leaving the ground.
+local heading = nil
+on.setup_command(function(cmd)
+    local start = cmd.kinematics
+    if start == nil then return end
+    -- the lowest flag is set while the player stands on something.
+    if start.flags % 2 == 1 then
+        heading = cmd.view_angles and cmd.view_angles.y
+    elseif heading ~= nil and cmd:button_held('jump') then
+        cmd:strafe_toward(heading)
+    end
 end)
 ```
 

@@ -274,12 +274,12 @@ local _record_websocket_status = {}
 local _dh_anti_aim_references = {}
 
 ---references:at_target() -> number | nil
----Reference: events.md:307
+---Reference: events.md:308
 ---@return number|nil
 function _dh_anti_aim_references:at_target() end
 
 ---references:freestand() -> number | nil
----Reference: events.md:322
+---Reference: events.md:323
 ---@return number|nil
 function _dh_anti_aim_references:freestand() end
 
@@ -318,7 +318,7 @@ function _dh_color:lerp(other, t) end
 local _dh_command = {}
 
 ---cmd:action_schedule() -> table | nil
----Reference: api/cmd.md:217
+---Reference: api/cmd.md:220
 ---@return table|nil
 function _dh_command:action_schedule() end
 
@@ -335,23 +335,23 @@ function _dh_command:button_down(name) end
 function _dh_command:button_held(name) end
 
 ---cmd:move() -> (forward: number, side: number) | nil
----Reference: api/cmd.md:402
+---Reference: api/cmd.md:431
 ---@return number|nil
 ---@return number|nil
 function _dh_command:move() end
 
 ---cmd:move_schedule() -> table | nil
----Reference: api/cmd.md:311
+---Reference: api/cmd.md:340
 ---@return table|nil
 function _dh_command:move_schedule() end
 
 ---cmd:move_toward(world_yaw: number) -> no values
----Reference: api/cmd.md:442
+---Reference: api/cmd.md:471
 ---@param world_yaw number
 function _dh_command:move_toward(world_yaw) end
 
 ---cmd:override_setting(setting: native_setting, value: boolean | number | string | color | boolean[]) -> true | nil
----Reference: api/cmd.md:662
+---Reference: api/cmd.md:763
 ---@param setting Dylanhook.native_setting
 ---@param value boolean|number|string|Dylanhook.color|(boolean)[]
 ---@return true|nil
@@ -370,20 +370,20 @@ function _dh_command:set_aim_angles(angles, options) end
 function _dh_command:set_button(name, down) end
 
 ---cmd:set_button_schedule(name: string, down: boolean, changes: table[]) -> no values
----Reference: api/cmd.md:234
+---Reference: api/cmd.md:237
 ---@param name string
 ---@param down boolean
 ---@param changes (table)[]
 function _dh_command:set_button_schedule(name, down, changes) end
 
 ---cmd:set_move(forward: number, side: number) -> no values
----Reference: api/cmd.md:414
+---Reference: api/cmd.md:443
 ---@param forward number
 ---@param side number
 function _dh_command:set_move(forward, side) end
 
 ---cmd:set_move_schedule(segments: table[]) -> no values
----Reference: api/cmd.md:282
+---Reference: api/cmd.md:311
 ---@param segments (table)[]
 function _dh_command:set_move_schedule(segments) end
 
@@ -394,7 +394,7 @@ function _dh_command:set_move_schedule(segments) end
 function _dh_command:set_shot_angles(angles) end
 
 ---cmd:set_target_policy(pawn: entity, options: table | nil) -> true | nil
----Reference: api/cmd.md:620
+---Reference: api/cmd.md:721
 ---@param pawn Dylanhook.entity
 ---@param options table|nil
 ---@return true|nil
@@ -406,20 +406,31 @@ function _dh_command:set_target_policy(pawn, options) end
 function _dh_command:set_view_angles(angles) end
 
 ---cmd:set_view_schedule(segments: table[]) -> no values
----Reference: api/cmd.md:366
+---Reference: api/cmd.md:395
 ---@param segments (table)[]
 function _dh_command:set_view_schedule(segments) end
 
+---cmd:strafe_toward(world_yaw: number) -> no values
+---Reference: api/cmd.md:543
+---@param world_yaw number
+function _dh_command:strafe_toward(world_yaw) end
+
 ---cmd:subtick_press(name: string, when: number) -> no values
----Reference: api/cmd.md:193
+---Reference: api/cmd.md:196
 ---@param name string
 ---@param when number
 function _dh_command:subtick_press(name, when) end
 
 ---cmd:view_schedule() -> table | nil
----Reference: api/cmd.md:338
+---Reference: api/cmd.md:367
 ---@return table|nil
 function _dh_command:view_schedule() end
+
+---cmd:walk_to(position: vec3) -> boolean | nil
+---Reference: api/cmd.md:504
+---@param position Dylanhook.vec3
+---@return boolean|nil
+function _dh_command:walk_to(position) end
 
 ---@class Dylanhook.config_operation
 ---@field id string
@@ -550,32 +561,32 @@ function _dh_function_hook:remove() end
 local _dh_game_event = {}
 
 ---event:get_float(field: string | number) -> number | nil
----Reference: events.md:190
+---Reference: events.md:191
 ---@param field string|number
 ---@return number|nil
 function _dh_game_event:get_float(field) end
 
 ---event:get_int(field: string | number) -> integer | nil
----Reference: events.md:162
+---Reference: events.md:163
 ---@param field string|number
 ---@return integer|nil
 function _dh_game_event:get_int(field) end
 
 ---event:get_player(field: string | number, kind: string = "pawn") -> entity | nil
----Reference: events.md:206
+---Reference: events.md:207
 ---@param field string|number
 ---@param kind? string
 ---@return Dylanhook.entity|nil
 function _dh_game_event:get_player(field, kind) end
 
 ---event:get_string(field: string | number) -> string | nil
----Reference: events.md:198
+---Reference: events.md:199
 ---@param field string|number
 ---@return string|nil
 function _dh_game_event:get_string(field) end
 
 ---event:get_uint64(field: string | number) -> string | nil
----Reference: events.md:180
+---Reference: events.md:181
 ---@param field string|number
 ---@return string|nil
 function _dh_game_event:get_uint64(field) end
@@ -903,7 +914,7 @@ function _dh_sound_clip:release() end
 local _dh_subscription = {}
 
 ---subscription:remove() -> boolean
----Reference: events.md:727
+---Reference: events.md:728
 ---@return boolean
 function _dh_subscription:remove() end
 
@@ -1946,13 +1957,13 @@ function notify.chat(...) end
 function notify.screen(text) end
 
 ---on.anti_aim(callback: function(pitch: number, yaw: number, references: anti_aim_references)) -> subscription
----Reference: events.md:268
+---Reference: events.md:269
 ---@param callback fun(pitch: number, yaw: number, references: Dylanhook.anti_aim_references)
 ---@return Dylanhook.subscription
 function on.anti_aim(callback) end
 
 ---on.command_committed(callback: function(snapshot: table)) -> subscription
----Reference: events.md:768
+---Reference: events.md:769
 ---@param callback fun(snapshot: table)
 ---@return Dylanhook.subscription
 function on.command_committed(callback) end
@@ -1964,33 +1975,33 @@ function on.command_committed(callback) end
 function on.command_finished(callback) end
 
 ---on.config_result(callback: function(result: config_result | nil)) -> subscription
----Reference: events.md:240
+---Reference: events.md:241
 ---@param callback fun(result: Dylanhook.config_result|nil)
 ---@return Dylanhook.subscription
 function on.config_result(callback) end
 
 ---on.console_input(callback: function(line: string)) -> subscription
----Reference: events.md:391
+---Reference: events.md:392
 ---@param callback fun(line: string)
 ---@return Dylanhook.subscription
 function on.console_input(callback) end
 
 ---on.frame_stage(callback: function(stage: integer, phase: string), phase: string = "after") -> subscription
----Reference: events.md:120
+---Reference: events.md:121
 ---@param callback fun(stage: integer, phase: string)
 ---@param phase? string
 ---@return Dylanhook.subscription
 function on.frame_stage(callback, phase) end
 
 ---on.game_event(name: string | number, callback: function(event: game_event)) -> subscription
----Reference: events.md:132
+---Reference: events.md:133
 ---@param name string|number
 ---@param callback fun(event: Dylanhook.game_event)
 ---@return Dylanhook.subscription
 function on.game_event(name, callback) end
 
 ---on.override_view(callback: function(view: table)) -> subscription
----Reference: events.md:345
+---Reference: events.md:346
 ---@param callback fun(view: table)
 ---@return Dylanhook.subscription
 function on.override_view(callback) end
@@ -2008,7 +2019,7 @@ function on.paint(callback) end
 function on.paint_above_menu(callback) end
 
 ---on.session_changed(callback: function()) -> subscription
----Reference: events.md:218
+---Reference: events.md:219
 ---@param callback fun()
 ---@return Dylanhook.subscription
 function on.session_changed(callback) end
@@ -2020,25 +2031,25 @@ function on.session_changed(callback) end
 function on.setup_command(callback) end
 
 ---on.shot_committed(callback: function(shot: shot_notice)) -> subscription
----Reference: events.md:423
+---Reference: events.md:424
 ---@param callback fun(shot: Dylanhook.shot_notice)
 ---@return Dylanhook.subscription
 function on.shot_committed(callback) end
 
 ---on.shot_miss(callback: function(miss: table)) -> subscription
----Reference: events.md:557
+---Reference: events.md:558
 ---@param callback fun(miss: table)
 ---@return Dylanhook.subscription
 function on.shot_miss(callback) end
 
 ---on.shot_settled(callback: function(result: shot_notice)) -> subscription
----Reference: events.md:504
+---Reference: events.md:505
 ---@param callback fun(result: Dylanhook.shot_notice)
 ---@return Dylanhook.subscription
 function on.shot_settled(callback) end
 
 ---on.unload(callback: function()) -> subscription
----Reference: events.md:612
+---Reference: events.md:613
 ---@param callback fun()
 ---@return Dylanhook.subscription
 function on.unload(callback) end
@@ -2645,14 +2656,14 @@ function system.date(format, timestamp, timezone) end
 function system.time() end
 
 ---timer.after(seconds: number, callback: function()) -> subscription
----Reference: events.md:668
+---Reference: events.md:669
 ---@param seconds number
 ---@param callback fun()
 ---@return Dylanhook.subscription
 function timer.after(seconds, callback) end
 
 ---timer.every(seconds: number, callback: function()) -> subscription
----Reference: events.md:684
+---Reference: events.md:685
 ---@param seconds number
 ---@param callback fun()
 ---@return Dylanhook.subscription
