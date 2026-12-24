@@ -379,9 +379,9 @@ along the outer view and this returns one segment. Returns `nil` the same way
 [`cmd:move_schedule`](#cmdmove_schedule) does.
 
 ```lua
--- record the movement of every command, exactly as the server runs it.
+-- record the final movement of every command.
 local recording = {}
-on.setup_command(function(cmd)
+on.command_finished(function(cmd)
     local moves, views = cmd:move_schedule(), cmd:view_schedule()
     if moves and views and cmd.number then
         recording[cmd.number] = { moves = moves, views = views }
